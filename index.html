@@ -7,20 +7,20 @@
 <style>
 /* ขาว–ดำ (เทาเป็นเฉดของดำ) · ไม่มีอนิเมชัน · ไม่มี JavaScript */
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;background:#fff;color:#000;line-height:1.55}
+body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;font-size:20px;background:#fff;color:#000;line-height:1.55}
 
 /* ---------- HEADER ---------- */
-header{display:flex;align-items:center;justify-content:space-between;gap:1.618rem;flex-wrap:wrap;padding:1rem 1.618rem;border-bottom:1px solid #000}
-header strong{font-size:1.618rem;letter-spacing:.382em}
-header small{font-size:.7rem;letter-spacing:.2em}
+header{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:20px 32px;border-bottom:1px solid #000}
+header strong{font-size:32px;letter-spacing:.382em}
+header small{font-size:12px;letter-spacing:.2em}
 nav ul{display:flex;gap:0;list-style:none;flex-wrap:wrap}
 nav li + li{border-left:1px solid #000}
-nav a{display:block;padding:.618rem 1rem;color:#000;text-decoration:none}
+nav a{display:block;padding:12px 20px;color:#000;text-decoration:none}
 nav a:hover{text-decoration:underline}
 
 /* ---------- HERO ---------- */
-.hero{padding:2.618rem 1.618rem 1.618rem}
-.hero h1{font-size:clamp(3rem,10vw,7.2rem);line-height:1.1;letter-spacing:-.02em}
+.hero{padding:52px 32px 32px}
+.hero h1{font-size:clamp(52px,7vw,85px);line-height:1.1;letter-spacing:-.02em}
 .hero h1 b{display:block;font-weight:800}
 .hero h1 i{display:block;font-weight:300}
 
@@ -39,36 +39,25 @@ nav a:hover{text-decoration:underline}
  38.2%└─────────────┴─────────────┴─────────────┘                                   */
 .panel{
   background:#ececec;
-  border-radius:1.618rem;
-  padding:2.618rem;
-  margin-top:1.618rem;
+  border-radius:32px;
+  padding:52px;
+  margin-top:32px;
   min-height:26rem;
-  display:grid;
-  grid-template-columns:38.2% 23.6% 38.2%;
-  grid-template-rows:38.2fr 23.6fr 38.2fr;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;
 }
 /* ข้อความ: คร่อมช่อง 1,1 – 1,3 ชิดเส้นทองด้านบน */
 .panel p.lead{
-  grid-column:1 / 4;
-  grid-row:1;
-  align-self:end;
-  justify-self:center;
-  font-size:1.618rem;
+  font-size:32px;
   line-height:1.6;
   max-width:38.2rem;
-  padding-bottom:1rem;
 }
 /* ปุ่ม: ช่อง 2,2 (กึ่งกลางแนวนอน) ชิดเส้นทองด้านล่าง */
 .btn{
-  grid-column:2;
-  grid-row:2;
-  align-self:start;
-  justify-self:center;
-  margin-top:1rem;
+  margin-top:32px;
   background:#000;color:#fff;text-decoration:none;
-  font-size:1rem;
-  padding:1rem 2.618rem;
+  font-size:20px;
+  padding:20px 52px;
   border-radius:99px;
   white-space:nowrap;
 }
