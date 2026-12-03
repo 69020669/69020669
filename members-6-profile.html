@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สมาชิก – OHMMW Library</title>
+
+<style>
+/* ขาว–ดำ · ไม่มีอนิเมชัน · มุมมองผู้ใช้
+   Golden ratio : spacing/ตัวอักษรคูณ 1.618
+   9 ช่อง       : คอลัมน์ 38.2% | 23.6% | 38.2%  (ซ้าย 1 คอลัมน์ + ขวาคร่อม 2 คอลัมน์ = 38.2 : 61.8)
+
+            ซ้าย 38.2%        กลาง 23.6%      ขวา 38.2%
+          ┌────────────────┬────────────────────────────┐
+   แถว 1  │ ① ชื่อบัญชี     │ ② เมมเบอร์ (บัตรสมาชิก)     │
+   แถว 2  │   (ชื่อใหญ่)    │   คร่อมช่อง กลาง + ขวา       │
+   แถว 3  │   (เบอร์/ออก)   │   ทั้ง 3 แถว                 │
+          └────────────────┴────────────────────────────┘ */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;background:#fff;color:#000;line-height:1.55;padding-bottom:2.618rem}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:1.618rem;flex-wrap:wrap;padding:1rem 1.618rem;border-bottom:1px solid #000}
+header strong{font-size:1.618rem;letter-spacing:.382em}
+header small{font-size:.7rem;letter-spacing:.2em}
+header a.brand{color:#000;text-decoration:none}
+nav ul{display:flex;gap:0;list-style:none;flex-wrap:wrap}
+nav li + li{border-left:1px solid #000}
+nav a{display:block;padding:.618rem 1rem;color:#000;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav a[aria-current="page"]{background:#000;color:#fff}
+
+main{max-width:1380px;margin:0 auto;padding:2.618rem 1.618rem}
+.title{margin-bottom:1.618rem}
+.title h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.1;letter-spacing:-.02em}
+.title h1 b{display:block;font-weight:800}
+.title h1 i{display:block;font-weight:300}
+
+.demo{border:2px solid #000;border-radius:1.618rem;padding:1rem 1.618rem;margin-bottom:1.618rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+
+/* ---------- ตาราง 9 ช่อง ---------- */
+.nine{display:grid;grid-template-columns:38.2fr 23.6fr 38.2fr;gap:1.618rem;align-items:stretch}
+
+/* ① ชื่อบัญชี : คอลัมน์ซ้าย 3 ช่อง */
+.account{grid-column:1;background:#000;color:#fff;border-radius:1.618rem;padding:2.618rem;display:grid;grid-template-rows:auto 1fr auto;gap:1.618rem;min-height:26rem}
+.lab{font-size:.72rem;font-weight:700;letter-spacing:.2em}
+.avatar{width:4.236rem;height:4.236rem;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:2.618rem;font-weight:800;margin-top:1rem}
+.account .name{align-self:center;font-size:clamp(1.8rem,3.2vw,2.618rem);font-weight:800;line-height:1.15;word-break:break-word}
+.account .bottom{align-self:end;display:flex;flex-direction:column;gap:.618rem}
+.phone{display:flex;align-items:center;gap:.618rem;flex-wrap:wrap;font-family:monospace;letter-spacing:.1em}
+
+/* ② เมมเบอร์ : คร่อมช่องกลาง+ขวา ทั้ง 3 แถว */
+.member{grid-column:2 / 4;background:#ececec;border-radius:1.618rem;padding:2.618rem;display:grid;grid-template-rows:auto 1fr auto auto;gap:1.618rem}
+.card{background:#fff;border:2px solid #000;border-radius:1.618rem;padding:1.618rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.card .logo{font-weight:800;letter-spacing:.382em;font-size:1.2rem}
+.card .logo small{display:block;font-size:.6rem;letter-spacing:.2em;font-weight:400}
+.mid{align-self:center}
+.idbox{font-family:monospace;font-size:clamp(1.8rem,3.6vw,2.618rem);font-weight:800;letter-spacing:.15em;line-height:1.1}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-self:end}
+.row3 .v{font-size:1.4rem;font-weight:800;line-height:1.2}
+.row3 .s{font-size:.8rem}
+.track{height:14px;border:1px solid #000;border-radius:99px;background:#fff;overflow:hidden;margin-top:.382rem}
+.fill{height:100%;background:#000}
+.badge{display:inline-flex;align-items:center;padding:.25rem .75rem;border-radius:99px;font-size:.78rem;font-weight:600;border:1px solid #000;background:#fff;color:#000;white-space:nowrap}
+.badge.dark{background:#000;color:#fff}
+.stripes{height:2.618rem;border-radius:4px;border:1px solid #000;background:#fff;display:flex;align-items:stretch;gap:2px;padding:4px;overflow:hidden}
+.stripes span{background:#000;flex:0 0 auto}
+.note{font-size:.85rem;align-self:end}
+
+.btn{background:#000;color:#fff;text-decoration:none;font:inherit;font-weight:600;font-size:.9rem;padding:.618rem 1.618rem;border-radius:99px;white-space:nowrap;border:1px solid #000;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.btn.line{background:#fff;color:#000}
+.btn.inv{background:#fff;color:#000;border-color:#fff}
+.btn.sm{padding:.382rem 1rem;font-size:.8rem}
+.btn:focus-visible,a:focus-visible{outline:3px solid #000;outline-offset:2px}
+.account .btn:focus-visible{outline-color:#fff}
+dialog{margin:auto;border:2px solid #000;border-radius:1.618rem;padding:2.618rem;width:min(92vw,26rem);background:#fff;color:#000}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h2{margin-bottom:1rem}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.618rem}
+[hidden]{display:none !important}
+
+@media (max-width:980px){
+  .nine{grid-template-columns:1fr}
+  .account,.member{grid-column:1;grid-template-rows:auto;padding:1.618rem;min-height:0}
+  .account{gap:1.618rem}
+  .row3{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <a class="brand" href="index.html"><strong>OHMMW</strong><br><small>LIBRARY · ระบบยืมคืนหนังสือ</small></a>
+  <nav aria-label="เมนูหลัก"><ul>
+    <li><a href="index.html">หน้าแรก</a></li>
+    <li><a href="#borrow">ยืมหนังสือ</a></li>
+    <li><a href="#return">คืนหนังสือ</a></li>
+    <li><a href="#books">หนังสือ</a></li>
+    <li><a href="members-6-profile.html" aria-current="page">สมาชิก</a></li>
+    <li><a href="#history">ประวัติ</a></li>
+  </ul></nav>
+</header>
+
+<main>
+  <section class="title">
+    <h1><b>สมาชิก</b><i>ของฉัน</i></h1>
+  </section>
+
+  <div class="demo" id="demo" hidden>
+    <span>กำลังแสดงข้อมูลตัวอย่าง — เข้าสู่ระบบเพื่อดูบัญชีของคุณเอง</span>
+    <a class="btn sm" href="login.html">เข้าสู่ระบบ</a>
+  </div>
+
+  <section class="nine" aria-label="ข้อมูลสมาชิก">
+
+    <!-- ① ชื่อบัญชี -->
+    <article class="account" aria-labelledby="accLab">
+      <div>
+        <div class="lab" id="accLab">① ชื่อบัญชี</div>
+        <div class="avatar" id="avatar" aria-hidden="true"></div>
+      </div>
+      <div class="name" id="name"></div>
+      <div class="bottom">
+        <div class="phone"><span id="phone"></span><button class="btn inv sm" id="tg" type="button" aria-pressed="false">แสดง</button></div>
+        <div><button class="btn inv sm" id="out" type="button">ออกจากระบบ</button></div>
+      </div>
+    </article>
+
+    <!-- ② เมมเบอร์ -->
+    <article class="member" aria-labelledby="memLab">
+      <div class="lab" id="memLab">② เมมเบอร์</div>
+      <div class="card">
+        <div class="top">
+          <div class="logo">OHMMW<small>LIBRARY MEMBER</small></div>
+          <span class="badge" id="status"></span>
+        </div>
+        <div class="mid">
+          <div class="lab">รหัสสมาชิก</div>
+          <div class="idbox" id="mid"></div>
+        </div>
+        <div class="stripes" id="stripes" aria-hidden="true"></div>
+      </div>
+      <div class="row3">
+        <div><div class="lab">ประเภท</div><div class="v">สมาชิกทั่วไป</div></div>
+        <div><div class="lab">กำลังยืม</div><div class="v" id="qv"></div><div class="track"><div class="fill" id="qf"></div></div></div>
+        <div><div class="lab">ประวัติการยืม</div><div class="v" id="hv"></div><div class="s">รายการ</div></div>
+      </div>
+      <div class="note" id="note"></div>
+    </article>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <h2>ออกจากระบบ?</h2><p>คุณจะต้องเข้าสู่ระบบใหม่เพื่อดูข้อมูลสมาชิก</p>
+  <div class="actions"><button class="btn line" id="no" type="button">ยกเลิก</button><button class="btn" id="yes" type="button">ออกจากระบบ</button></div>
+</dialog>
+
+<script>
+(function(){
+var LIB='aruna-library-v1', AUTH='ohmmw-auth-v1', SESSION='ohmmw-session', MAX=3;
+var $=function(id){return document.getElementById(id);};
+function iso(d){var x=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return x.toISOString().slice(0,10);}
+function today(){return iso(new Date());}
+function addDays(s,n){var d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return iso(d);}
+
+/* ข้อมูลตัวอย่าง (ใช้เมื่อยังไม่มีข้อมูลในระบบ) */
+function demo(){var t=today();return{members:[{id:'M002',name:'วราภรณ์ สุขสันต์',phone:'0898765432'}],
+  loans:[{id:'L2',member:'M002',due:addDays(t,1),returned:null},{id:'L3',member:'M002',due:addDays(t,3),returned:null},{id:'L4',member:'M002',due:addDays(t,-23),returned:addDays(t,-24)},{id:'L5',member:'M002',due:addDays(t,-38),returned:addDays(t,-40)}]};}
+var db=null;try{db=JSON.parse(localStorage.getItem(LIB));}catch(e){}
+if(!db||!db.members||!db.members.length)db=demo();
+db.loans=db.loans||[];
+var sess=null;try{sess=sessionStorage.getItem(SESSION);}catch(e){}
+var au=null;try{au=JSON.parse(localStorage.getItem(AUTH));}catch(e){}
+
+var m=sess&&db.members.find(function(x){return x.phone===sess;});
+if(!m&&sess&&au&&au.accounts){var a=au.accounts.find(function(x){return x.phone===sess;});if(a)m={id:a.id,name:a.name,phone:a.phone};}
+var isDemo=!m;
+if(!m){m=db.members.find(function(x){return x.phone==='0898765432';})||db.members[0]||demo().members[0];}
+$('demo').hidden=!isDemo;
+
+var mine=db.loans.filter(function(l){return l.member===m.id;});
+var act=mine.filter(function(l){return !l.returned;});
+var over=act.some(function(l){return today()>l.due;});
+
+/* ① ชื่อบัญชี */
+$('name').textContent=m.name;
+$('avatar').textContent=m.name.charAt(0);
+/* P1 เบอร์โทรถูกปิดบังไว้ก่อน กดแสดงเมื่อต้องการ (กันคนข้างหลังเห็น) */
+var shown=false,ph=m.phone||'';
+function maskedPhone(){return ph.length===10?ph.slice(0,3)+'-xxx-'+ph.slice(7):'-';}
+function showPhone(){$('phone').textContent=shown&&ph.length===10?ph.slice(0,3)+'-'+ph.slice(3,6)+'-'+ph.slice(6):maskedPhone();$('tg').textContent=shown?'ซ่อน':'แสดง';$('tg').setAttribute('aria-pressed',shown);}
+$('tg').addEventListener('click',function(){shown=!shown;showPhone();});
+showPhone();
+
+/* ② เมมเบอร์ */
+$('mid').textContent=m.id;
+var st=over?'มีเล่มเกินกำหนด':(act.length>=MAX?'ยืมครบสิทธิ์':'ปกติ');
+$('status').textContent=st;$('status').className='badge'+(over?' dark':'');
+$('qv').textContent=act.length+' / '+MAX+' เล่ม';
+$('qf').style.width=Math.min(100,Math.round(act.length/MAX*100))+'%';
+$('hv').textContent=mine.length;
+$('note').textContent=over?'มีหนังสือเกินกำหนดคืน กรุณานำมาคืนก่อนจึงจะยืมเพิ่มได้':(act.length>=MAX?'ยืมครบสิทธิ์แล้ว คืนเล่มใดเล่มหนึ่งก่อนจึงจะยืมเพิ่มได้':'ยืมเพิ่มได้อีก '+(MAX-act.length)+' เล่ม');
+/* แถบสีตกแต่งบนบัตร สร้างจากรหัสสมาชิก (รหัสเดียวกัน = ลายเดียวกัน) */
+var seed=0;for(var i=0;i<m.id.length;i++)seed=(seed*31+m.id.charCodeAt(i))>>>0;
+var html='';for(var k=0;k<120;k++){seed=(seed*1103515245+12345)>>>0;html+='<span style="width:'+(1+(seed>>>16)%4)+'px"></span>';}
+$('stripes').innerHTML=html;
+
+/* P2 ออกจากระบบต้องยืนยันก่อน */
+var dlg=$('dlg');
+$('out').addEventListener('click',function(){dlg.showModal();});
+$('no').addEventListener('click',function(){dlg.close();});
+$('yes').addEventListener('click',function(){try{sessionStorage.removeItem(SESSION);}catch(e){}location.href='login.html';});
+})();
+</script>
+</body>
+</html>
