@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
-<head>
+<html lang="th"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280">
 <title>สมาชิก – OHMMW Library</title>
@@ -82,6 +81,7 @@ dialog h2{margin-bottom:1rem}
 
 html{min-width:1100px}
 body{max-width:1280px;margin-left:auto;margin-right:auto}
+.nine>*,.card{min-width:0}
 </style>
 </head>
 
@@ -102,10 +102,7 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
     <h1><b>สมาชิก</b><i>ของฉัน</i></h1>
   </section>
 
-  <div class="demo" id="demo" hidden>
-    <span>กำลังแสดงข้อมูลตัวอย่าง — เข้าสู่ระบบเพื่อดูบัญชีของคุณเอง</span>
-    <a class="btn sm" href="login.html">เข้าสู่ระบบ</a>
-  </div>
+  
 
   <section class="nine" aria-label="ข้อมูลสมาชิก">
 
@@ -113,12 +110,12 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
     <article class="account" aria-labelledby="accLab">
       <div>
         <div class="lab" id="accLab">① ชื่อบัญชี</div>
-        <div class="avatar" id="avatar" aria-hidden="true"></div>
+        <div class="avatar" id="avatar" aria-hidden="true">ว</div>
       </div>
-      <div class="name" id="name"></div>
+      <div class="name" id="name">วราภรณ์ สุขสันต์</div>
       <div class="bottom">
-        <div class="phone"><span id="phone"></span><button class="btn inv sm" id="tg" type="button" aria-pressed="false">แสดง</button></div>
-        <div><button class="btn inv sm" id="out" type="button">ออกจากระบบ</button></div>
+        <div class="phone"><span id="phone">089-xxx-432</span></div>
+        <div><a class="btn inv sm" href="login.html">ออกจากระบบ</a></div>
       </div>
     </article>
 
@@ -128,85 +125,27 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
       <div class="card">
         <div class="top">
           <div class="logo">OHMMW<small>LIBRARY MEMBER</small></div>
-          <span class="badge" id="status"></span>
+          <span class="badge" id="status">ปกติ</span>
         </div>
         <div class="mid">
           <div class="lab">รหัสสมาชิก</div>
-          <div class="idbox" id="mid"></div>
+          <div class="idbox" id="mid">M002</div>
         </div>
-        <div class="stripes" id="stripes" aria-hidden="true"></div>
+        <div class="stripes" id="stripes" aria-hidden="true"><span style="width:1px"></span><span style="width:1px"></span><span style="width:4px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:4px"></span><span style="width:1px"></span><span style="width:4px"></span><span style="width:1px"></span><span style="width:4px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:3px"></span><span style="width:4px"></span><span style="width:3px"></span><span style="width:3px"></span><span style="width:4px"></span><span style="width:4px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:3px"></span><span style="width:4px"></span><span style="width:4px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:4px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:3px"></span><span style="width:3px"></span><span style="width:4px"></span><span style="width:4px"></span><span style="width:3px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:4px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:4px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:3px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:4px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:2px"></span><span style="width:4px"></span><span style="width:2px"></span><span style="width:4px"></span><span style="width:4px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:3px"></span><span style="width:4px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:4px"></span><span style="width:2px"></span><span style="width:4px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:3px"></span><span style="width:3px"></span><span style="width:4px"></span><span style="width:3px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:4px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:2px"></span><span style="width:4px"></span><span style="width:2px"></span><span style="width:4px"></span><span style="width:4px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:1px"></span></div>
       </div>
       <div class="row3">
         <div><div class="lab">ประเภท</div><div class="v">สมาชิกทั่วไป</div></div>
-        <div><div class="lab">กำลังยืม</div><div class="v" id="qv"></div><div class="track"><div class="fill" id="qf"></div></div></div>
-        <div><div class="lab">ประวัติการยืม</div><div class="v" id="hv"></div><div class="s">รายการ</div></div>
+        <div><div class="lab">กำลังยืม</div><div class="v" id="qv">2 / 3 เล่ม</div><div class="track"><div class="fill" id="qf" style="width: 67%;"></div></div></div>
+        <div><div class="lab">ประวัติการยืม</div><div class="v" id="hv">4</div><div class="s">รายการ</div></div>
       </div>
-      <div class="note" id="note"></div>
+      <div class="note" id="note">ยืมเพิ่มได้อีก 1 เล่ม</div>
     </article>
   </section>
 </main>
 
-<dialog id="dlg">
-  <h2>ออกจากระบบ?</h2><p>คุณจะต้องเข้าสู่ระบบใหม่เพื่อดูข้อมูลสมาชิก</p>
-  <div class="actions"><button class="btn line" id="no" type="button">ยกเลิก</button><button class="btn" id="yes" type="button">ออกจากระบบ</button></div>
-</dialog>
 
-<script>
-(function(){
-var LIB='aruna-library-v1', AUTH='ohmmw-auth-v1', SESSION='ohmmw-session', MAX=3;
-var $=function(id){return document.getElementById(id);};
-function iso(d){var x=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return x.toISOString().slice(0,10);}
-function today(){return iso(new Date());}
-function addDays(s,n){var d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return iso(d);}
 
-/* ข้อมูลตัวอย่าง (ใช้เมื่อยังไม่มีข้อมูลในระบบ) */
-function demo(){var t=today();return{members:[{id:'M002',name:'วราภรณ์ สุขสันต์',phone:'0898765432'}],
-  loans:[{id:'L2',member:'M002',due:addDays(t,1),returned:null},{id:'L3',member:'M002',due:addDays(t,3),returned:null},{id:'L4',member:'M002',due:addDays(t,-23),returned:addDays(t,-24)},{id:'L5',member:'M002',due:addDays(t,-38),returned:addDays(t,-40)}]};}
-var db=null;try{db=JSON.parse(localStorage.getItem(LIB));}catch(e){}
-if(!db||!db.members||!db.members.length)db=demo();
-db.loans=db.loans||[];
-var sess=null;try{sess=sessionStorage.getItem(SESSION);}catch(e){}
-var au=null;try{au=JSON.parse(localStorage.getItem(AUTH));}catch(e){}
 
-var m=sess&&db.members.find(function(x){return x.phone===sess;});
-if(!m&&sess&&au&&au.accounts){var a=au.accounts.find(function(x){return x.phone===sess;});if(a)m={id:a.id,name:a.name,phone:a.phone};}
-var isDemo=!m;
-if(!m){m=db.members.find(function(x){return x.phone==='0898765432';})||db.members[0]||demo().members[0];}
-$('demo').hidden=!isDemo;
 
-var mine=db.loans.filter(function(l){return l.member===m.id;});
-var act=mine.filter(function(l){return !l.returned;});
-var over=act.some(function(l){return today()>l.due;});
 
-/* ① ชื่อบัญชี */
-$('name').textContent=m.name;
-$('avatar').textContent=m.name.charAt(0);
-/* P1 เบอร์โทรถูกปิดบังไว้ก่อน กดแสดงเมื่อต้องการ (กันคนข้างหลังเห็น) */
-var shown=false,ph=m.phone||'';
-function maskedPhone(){return ph.length===10?ph.slice(0,3)+'-xxx-'+ph.slice(7):'-';}
-function showPhone(){$('phone').textContent=shown&&ph.length===10?ph.slice(0,3)+'-'+ph.slice(3,6)+'-'+ph.slice(6):maskedPhone();$('tg').textContent=shown?'ซ่อน':'แสดง';$('tg').setAttribute('aria-pressed',shown);}
-$('tg').addEventListener('click',function(){shown=!shown;showPhone();});
-showPhone();
-
-/* ② เมมเบอร์ */
-$('mid').textContent=m.id;
-var st=over?'มีเล่มเกินกำหนด':(act.length>=MAX?'ยืมครบสิทธิ์':'ปกติ');
-$('status').textContent=st;$('status').className='badge'+(over?' dark':'');
-$('qv').textContent=act.length+' / '+MAX+' เล่ม';
-$('qf').style.width=Math.min(100,Math.round(act.length/MAX*100))+'%';
-$('hv').textContent=mine.length;
-$('note').textContent=over?'มีหนังสือเกินกำหนดคืน กรุณานำมาคืนก่อนจึงจะยืมเพิ่มได้':(act.length>=MAX?'ยืมครบสิทธิ์แล้ว คืนเล่มใดเล่มหนึ่งก่อนจึงจะยืมเพิ่มได้':'ยืมเพิ่มได้อีก '+(MAX-act.length)+' เล่ม');
-/* แถบสีตกแต่งบนบัตร สร้างจากรหัสสมาชิก (รหัสเดียวกัน = ลายเดียวกัน) */
-var seed=0;for(var i=0;i<m.id.length;i++)seed=(seed*31+m.id.charCodeAt(i))>>>0;
-var html='';for(var k=0;k<220;k++){seed=(seed*1103515245+12345)>>>0;html+='<span style="width:'+(1+(seed>>>16)%4)+'px"></span>';}
-$('stripes').innerHTML=html;
-
-/* P2 ออกจากระบบต้องยืนยันก่อน */
-var dlg=$('dlg');
-$('out').addEventListener('click',function(){dlg.showModal();});
-$('no').addEventListener('click',function(){dlg.close();});
-$('yes').addEventListener('click',function(){try{sessionStorage.removeItem(SESSION);}catch(e){}location.href='login.html';});
-})();
-</script>
-</body>
-</html>
+</body></html>
