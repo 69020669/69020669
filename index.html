@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="th">
-<head>
+<html lang="th"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=1280">
 <title>OHMMW Library – ระบบยืมคืนหนังสือ</title>
 
 <style>
@@ -25,7 +24,19 @@ nav a:hover{text-decoration:underline}
 .hero h1 b{display:block;font-weight:800}
 .hero h1 i{display:block;font-weight:300}
 
-/* ---------- แผงเทาอ่อน: ตาราง 9 ช่อง (3×3) แบบสัดส่วนทอง ---------- */
+/* ---------- แผงเทาอ่อน: ตาราง 9 ช่อง (3×3) แบบสัดส่วนทอง ----------
+   คอลัมน์ 38.2% | 23.6% | 38.2%     แถว 38.2fr | 23.6fr | 38.2fr
+
+        ซ้าย 38.2%     กลาง 23.6%     ขวา 38.2%
+      ┌─────────────┬─────────────┬─────────────┐
+ แถว 1│ ข้อความ ───────────────────────────────→ │  อยู่เหนือเส้นทอง 38.2%
+ 38.2%│  (ช่อง 1,1 ถึง 1,3 จัดกึ่งกลาง)          │
+      ├─────────────┼─────────────┼─────────────┤  ← เส้นแบ่งทอง 38.2%
+ แถว 2│  (ว่าง)     │   ปุ่ม      │   (ว่าง)    │  ปุ่มอยู่ใต้เส้นทอง ช่อง 2,2
+ 23.6%│             │             │             │
+      ├─────────────┼─────────────┼─────────────┤
+ แถว 3│  (ว่าง)     │   (ว่าง)    │   (ว่าง)    │  พื้นที่หายใจ
+ 38.2%└─────────────┴─────────────┴─────────────┘                                   */
 .panel{
   background:#ececec;
   border-radius:1.618rem;
@@ -63,10 +74,10 @@ nav a:hover{text-decoration:underline}
 }
 
 /* จอเล็ก: ยุบเป็นคอลัมน์เดียว */
-@media (max-width:860px){
-  .panel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.618rem}
-  .btn{margin-top:0}
-}
+
+nav a[aria-current="page"]{background:#000;color:#fff}
+html{min-width:1100px}
+body{max-width:1280px;margin-left:auto;margin-right:auto}
 </style>
 </head>
 
@@ -79,11 +90,11 @@ nav a:hover{text-decoration:underline}
 
     <nav aria-label="เมนูหลัก">
       <ul>
-        <li><a href="#borrow">ยืมหนังสือ</a></li>
-        <li><a href="#return">คืนหนังสือ</a></li>
+        <li><a href="borrow.html">ยืมหนังสือ</a></li>
+        <li><a href="return.html">คืนหนังสือ</a></li>
         <li><a href="#books">หนังสือ</a></li>
-        <li><a href="#members">สมาชิก</a></li>
-        <li><a href="#history">ประวัติ</a></li>
+        <li><a href="members-6-profile.html">สมาชิก</a></li>
+        <li><a href="history.html">ประวัติ</a></li>
       </ul>
     </nav>
   </header>
@@ -100,8 +111,9 @@ nav a:hover{text-decoration:underline}
         ระบบตรวจกติกาให้อัตโนมัติ จึงยืมคืนได้อย่างมั่นใจ
         ไม่พลาดวันกำหนดคืน
       </p>
-      <a class="btn" href="#borrow">เริ่มต้นใช้งาน</a>
+      <a class="btn" href="login.html">เริ่มต้นใช้งาน</a>
     </div>
   </section>
-</body>
-</html>
+
+
+</body></html>
