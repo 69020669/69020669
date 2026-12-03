@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
-<head>
+<html lang="th"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280">
 <title>คืนหนังสือ – OHMMW Library</title>
@@ -153,18 +152,18 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
           <tbody>
             <tr data-code="B0012" data-start="2026-11-10" data-due="2026-11-24" data-days="14">
               <td>B0012</td><td>ประวัติศาสตร์ไทยสมัยใหม่</td><td>10 พ.ย. 2569</td><td>24 พ.ย. 2569</td>
-              <td class="st"></td>
-              <td class="act"><button type="button" class="pick" hidden>คืนเล่มนี้</button></td>
+              <td class="st">เกินกำหนด 9 วัน</td>
+              <td class="act"></td>
             </tr>
             <tr data-code="B0027" data-start="2026-11-25" data-due="2026-12-09" data-days="14">
               <td>B0027</td><td>คณิตศาสตร์รอบตัว</td><td>25 พ.ย. 2569</td><td>9 ธ.ค. 2569</td>
-              <td class="st"></td>
-              <td class="act"><button type="button" class="pick" hidden>คืนเล่มนี้</button></td>
+              <td class="st">อีก 6 วัน</td>
+              <td class="act"></td>
             </tr>
             <tr data-code="B0041" data-start="2026-11-28" data-due="2026-12-05" data-days="7">
               <td>B0041</td><td>นิทานพื้นบ้านภาคเหนือ</td><td>28 พ.ย. 2569</td><td>5 ธ.ค. 2569</td>
-              <td class="st"></td>
-              <td class="act"><button type="button" class="pick" hidden>คืนเล่มนี้</button></td>
+              <td class="st">อีก 2 วัน</td>
+              <td class="act"></td>
             </tr>
           </tbody>
         </table>
@@ -186,11 +185,11 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
               <h3 class="stitle">ผู้ยืมและหนังสือ</h3>
               <div class="field">
                 <label for="member">รหัสสมาชิก</label>
-                <input id="member" name="member" type="text" inputmode="numeric" required placeholder="เช่น M0001">
+                <input id="member" name="member" type="text" inputmode="numeric" required="" placeholder="เช่น M0001">
               </div>
               <div class="field">
                 <label for="book">รหัสหนังสือ / ISBN</label>
-                <input id="book" name="book" type="text" required placeholder="เช่น B0012">
+                <input id="book" name="book" type="text" required="" placeholder="เช่น B0012">
               </div>
             </div>
           </fieldset>
@@ -202,7 +201,7 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
               <h3 class="stitle">วันที่ยืมและวันที่คืน</h3>
               <div class="field">
                 <label for="start">วันที่ยืม</label>
-                <input id="start" name="start" type="date" required>
+                <input id="start" name="start" type="date" required="" max="2026-12-03">
               </div>
               <div class="field">
                 <label for="days">ระยะเวลายืม</label>
@@ -213,15 +212,7 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
               </div>
               <div class="field full">
                 <label for="ret">วันที่คืน</label>
-                <input id="ret" name="ret" type="date" required>
-                <div class="chips" id="chips" hidden>
-                  <button type="button" class="chip" id="chipToday">วันนี้</button>
-                </div>
-              </div>
-              <div class="result" id="result" hidden aria-live="polite">
-                <small>ผลการตรวจ</small>
-                <b id="resHead">–</b>
-                <span id="resSub"></span>
+                <input id="ret" name="ret" type="date" required="">
               </div>
             </div>
           </fieldset>
@@ -234,7 +225,7 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
               <div class="field full">
                 <span class="lbl" id="condLbl">เลือกสภาพ</span>
                 <div class="opts" role="radiogroup" aria-labelledby="condLbl">
-                  <label class="opt"><input type="radio" name="cond" value="ok" checked><span>ปกติ</span></label>
+                  <label class="opt"><input type="radio" name="cond" value="ok" checked=""><span>ปกติ</span></label>
                   <label class="opt"><input type="radio" name="cond" value="damaged"><span>ชำรุด</span></label>
                   <label class="opt"><input type="radio" name="cond" value="lost"><span>สูญหาย</span></label>
                 </div>
@@ -285,71 +276,7 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
     </div>
   </main>
 
-<script>
-(function(){
-  var s=document.getElementById('start'),d=document.getElementById('days'),r=document.getElementById('ret'),
-      member=document.getElementById('member'),book=document.getElementById('book'),
-      chips=document.getElementById('chips'),chip=document.getElementById('chipToday'),
-      box=document.getElementById('result'),head=document.getElementById('resHead'),sub=document.getElementById('resSub'),
-      form=document.getElementById('form'),rows=document.querySelectorAll('#loans tbody tr');
-  if(!s||!d||!r||!chips||!box||!form)return;
 
-  function iso(x){var m=x.getMonth()+1,y=x.getDate();return x.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(y<10?'0':'')+y}
-  function parse(v){var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
-  function addDays(x,n){var t=new Date(x.getFullYear(),x.getMonth(),x.getDate());t.setDate(t.getDate()+n);return t}
-  function diff(a,b){return Math.round((a-b)/86400000)}
-  function th(x){return x.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})}
 
-  var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  s.max=iso(today);
-  if(!r.value)r.value=iso(today);
-  chips.hidden=false;
 
-  function update(){
-    chip.setAttribute('aria-pressed',String(r.value===iso(today)));
-    if(!s.value||!r.value){box.hidden=true;return}
-    var begin=parse(s.value),due=addDays(begin,+d.value),back=parse(r.value),late=diff(back,due);
-    box.hidden=false;
-    if(diff(back,begin)<0){
-      head.textContent='วันที่คืนอยู่ก่อนวันที่ยืม';
-      sub.textContent='กรุณาตรวจสอบวันที่อีกครั้ง';
-    }else if(late<=0){
-      head.textContent='คืนตรงเวลา ไม่มีค่าปรับ';
-      sub.textContent='กำหนดคืน '+th(due)+(late<0?' · คืนก่อน '+(-late)+' วัน':'');
-    }else{
-      head.textContent='เกินกำหนด '+late+' วัน · ค่าปรับ '+(late*5)+' บาท';
-      sub.textContent='กำหนดคืน '+th(due);
-    }
-  }
-
-  /* ตาราง: สถานะ + ปุ่มกดคืน */
-  function clearRows(){for(var i=0;i<rows.length;i++)rows[i].classList.remove('on')}
-  function bind(tr){
-    var late=diff(today,parse(tr.getAttribute('data-due'))),st=tr.querySelector('.st'),btn=tr.querySelector('.pick');
-    st.textContent=late>0?'เกินกำหนด '+late+' วัน':(late===0?'ครบกำหนดวันนี้':'อีก '+(-late)+' วัน');
-    btn.hidden=false;
-    btn.addEventListener('click',function(){
-      book.value=tr.getAttribute('data-code');
-      s.value=tr.getAttribute('data-start');
-      d.value=tr.getAttribute('data-days');
-      r.value=iso(today);
-      clearRows();tr.classList.add('on');
-      update();
-      form.scrollIntoView();
-      if(member)member.focus({preventScroll:true});
-    });
-  }
-  for(var i=0;i<rows.length;i++)bind(rows[i]);
-
-  chip.addEventListener('click',function(){r.value=iso(today);update()});
-  s.addEventListener('input',update);
-  s.addEventListener('change',update);
-  d.addEventListener('change',update);
-  r.addEventListener('input',update);
-  r.addEventListener('change',update);
-  form.addEventListener('reset',function(){setTimeout(function(){r.value=iso(today);clearRows();update()},0)});
-  update();
-})();
-</script>
-</body>
-</html>
+</body></html>
