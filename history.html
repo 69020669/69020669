@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
-<head>
+<html lang="th"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280">
 <title>ประวัติ – OHMMW Library</title>
@@ -66,81 +65,18 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
   <section class="title"><h1><b>ประวัติ</b><i>การยืมของฉัน</i></h1></section>
   <section class="layout">
     <aside class="sum" aria-label="สรุป">
-      <div><div class="lab">บัญชี</div><div class="who" id="who"></div></div>
-      <ul class="stats" id="stats"></ul>
+      <div><div class="lab">บัญชี</div><div class="who" id="who">วราภรณ์ สุขสันต์ · M002</div></div>
+      <ul class="stats" id="stats"><li><span>ยืมทั้งหมด<small>ครั้ง</small></span><b>5</b></li><li><span>กำลังยืม<small>เล่ม</small></span><b>2</b></li><li><span>คืนแล้ว<small>เล่ม</small></span><b>3</b></li><li><span>ค่าปรับรวม<small>บาท</small></span><b>15</b></li></ul>
     </aside>
     <section class="list" aria-labelledby="ht">
       <h2 id="ht">รายการทั้งหมด</h2>
-      <div class="chips" role="group" aria-label="กรองรายการ" id="chips"></div>
-      <div id="out"></div>
+      <div class="chips" role="group" aria-label="กรองรายการ" id="chips"><button type="button" class="chip" data-f="all" aria-pressed="true">ทั้งหมด (5)</button><button type="button" class="chip" data-f="active" aria-pressed="false">กำลังยืม (2)</button><button type="button" class="chip" data-f="done" aria-pressed="false">คืนแล้ว (3)</button><button type="button" class="chip" data-f="late" aria-pressed="false">เกินกำหนด (1)</button></div>
+      <div id="out"><div class="tw"><table><thead><tr><th>ชื่อหนังสือ</th><th>วันที่ยืม</th><th>กำหนดคืน</th><th>วันที่คืน</th><th>สถานะ</th><th>ค่าปรับ</th></tr></thead><tbody><tr><td>ลูกอีสาน<small>B1</small></td><td>27 พ.ย. 2569</td><td>4 ธ.ค. 2569</td><td>–</td><td><span class="badge">กำลังยืม</span></td><td>–</td></tr><tr><td>สี่แผ่นดิน<small>B4</small></td><td>21 พ.ย. 2569</td><td>6 ธ.ค. 2569</td><td>–</td><td><span class="badge">กำลังยืม</span></td><td>–</td></tr><tr><td>เจ้าชายน้อย<small>B5</small></td><td>3 พ.ย. 2569</td><td>10 พ.ย. 2569</td><td>9 พ.ย. 2569</td><td><span class="badge">คืนแล้ว</span></td><td>–</td></tr><tr><td>ปรัชญาชีวิต<small>B6</small></td><td>19 ต.ค. 2569</td><td>26 ต.ค. 2569</td><td>29 ต.ค. 2569</td><td><span class="badge">คืนช้า 3 วัน</span></td><td>15 บาท</td></tr><tr><td>ปีศาจ<small>B2</small></td><td>24 ก.ย. 2569</td><td>1 ต.ค. 2569</td><td>1 ต.ค. 2569</td><td><span class="badge">คืนแล้ว</span></td><td>–</td></tr></tbody></table></div></div>
       <p class="note">ค่าปรับ 5 บาท/วัน นับจากวันกำหนดคืนถึงวันที่คืนจริง (หรือถึงวันนี้ หากยังไม่คืน)</p>
     </section>
   </section>
 </main>
-<script>
-(function(){
-var LIB='aruna-library-v1',AUTH='ohmmw-auth-v1',SESSION='ohmmw-session',FINE=5;
-var $=function(i){return document.getElementById(i);};
-function iso(d){var x=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return x.toISOString().slice(0,10);}
-function today(){return iso(new Date());}
-function addDays(s,n){var d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return iso(d);}
-function days(a,b){return Math.round((new Date(a+'T00:00')-new Date(b+'T00:00'))/864e5);}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function fmt(s){return new Date(s+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});}
-function demo(){var t=today();return{
- books:[{id:'B1',title:'ลูกอีสาน'},{id:'B4',title:'สี่แผ่นดิน'},{id:'B5',title:'เจ้าชายน้อย'},{id:'B6',title:'ปรัชญาชีวิต'},{id:'B2',title:'ปีศาจ'}],
- members:[{id:'M002',name:'วราภรณ์ สุขสันต์',phone:'0898765432'}],
- loans:[{id:'L2',book:'B1',member:'M002',borrowed:addDays(t,-6),due:addDays(t,1),returned:null},
- {id:'L3',book:'B4',member:'M002',borrowed:addDays(t,-12),due:addDays(t,3),returned:null},
- {id:'L4',book:'B5',member:'M002',borrowed:addDays(t,-30),due:addDays(t,-23),returned:addDays(t,-24)},
- {id:'L5',book:'B6',member:'M002',borrowed:addDays(t,-45),due:addDays(t,-38),returned:addDays(t,-35)},
- {id:'L6',book:'B2',member:'M002',borrowed:addDays(t,-70),due:addDays(t,-63),returned:addDays(t,-63)}]};}
-var db=null;try{db=JSON.parse(localStorage.getItem(LIB));}catch(e){}
-if(!db||!db.members||!db.members.length)db=demo();
-db.loans=db.loans||[];db.books=db.books||[];
-var sess=null;try{sess=sessionStorage.getItem(SESSION);}catch(e){}
-var au=null;try{au=JSON.parse(localStorage.getItem(AUTH));}catch(e){}
-var m=sess&&db.members.find(function(x){return x.phone===sess;});
-if(!m&&sess&&au&&au.accounts){var a=au.accounts.find(function(x){return x.phone===sess;});if(a)m={id:a.id,name:a.name,phone:a.phone};}
-var isDemo=!m;
-if(!m){m=db.members.find(function(x){return x.phone==='0898765432';})||db.members[0];}
-$('who').textContent=m.name+' · '+m.id;
 
-var t=today();
-var rows=db.loans.filter(function(l){return l.member===m.id;}).map(function(l){
-  var b=db.books.find(function(x){return x.id===l.book;});
-  var end=l.returned||t, late=Math.max(0,days(end,l.due));
-  var kind=!l.returned?(late>0?'over':'active'):(late>0?'lateret':'done');
-  return {l:l,title:b?b.title:'(ไม่ทราบชื่อ)',late:late,fine:late*FINE,kind:kind};
-}).sort(function(a,b){return a.l.borrowed<b.l.borrowed?1:-1;});
 
-var total=rows.length,act=rows.filter(function(r){return !l(r).returned;}).length;
-function l(r){return r.l;}
-var fines=rows.reduce(function(s,r){return s+r.fine;},0);
-function stat(n,t1,sub){return '<li><span>'+t1+(sub?'<small>'+sub+'</small>':'')+'</span><b>'+n+'</b></li>';}
-$('stats').innerHTML=stat(total,'ยืมทั้งหมด','ครั้ง')+stat(act,'กำลังยืม','เล่ม')+stat(total-act,'คืนแล้ว','เล่ม')+stat(fines,'ค่าปรับรวม','บาท');
 
-var filters=[['all','ทั้งหมด',function(){return true;}],['active','กำลังยืม',function(r){return !r.l.returned;}],['done','คืนแล้ว',function(r){return !!r.l.returned;}],['late','เกินกำหนด',function(r){return r.late>0;}]];
-var cur='all';
-function badge(r){
-  if(r.kind==='over')return '<span class="badge dark">เกินกำหนด '+r.late+' วัน</span>';
-  if(r.kind==='active')return '<span class="badge">กำลังยืม</span>';
-  if(r.kind==='lateret')return '<span class="badge">คืนช้า '+r.late+' วัน</span>';
-  return '<span class="badge">คืนแล้ว</span>';
-}
-function render(){
-  $('chips').innerHTML=filters.map(function(f){
-    var n=rows.filter(f[2]).length;
-    return '<button type="button" class="chip" data-f="'+f[0]+'" aria-pressed="'+(cur===f[0])+'">'+f[1]+' ('+n+')</button>';}).join('');
-  var f=filters.find(function(x){return x[0]===cur;});
-  var rs=rows.filter(f[2]);
-  if(!rs.length){$('out').innerHTML='<p class="empty">'+(total?'ไม่มีรายการในหมวดนี้':'ยังไม่มีประวัติการยืม')+'</p>';return;}
-  $('out').innerHTML='<div class="tw"><table><thead><tr><th>ชื่อหนังสือ</th><th>วันที่ยืม</th><th>กำหนดคืน</th><th>วันที่คืน</th><th>สถานะ</th><th>ค่าปรับ</th></tr></thead><tbody>'+
-   rs.map(function(r){return '<tr><td>'+esc(r.title)+'<small>'+esc(r.l.book)+'</small></td><td>'+fmt(r.l.borrowed)+'</td><td>'+fmt(r.l.due)+'</td><td>'+(r.l.returned?fmt(r.l.returned):'–')+'</td><td>'+badge(r)+'</td><td>'+(r.fine?r.fine+' บาท':'–')+'</td></tr>';}).join('')+'</tbody></table></div>';
-}
-$('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;cur=b.dataset.f;render();});
-render();
-})();
-</script>
-</body>
-</html>
+</body></html>
