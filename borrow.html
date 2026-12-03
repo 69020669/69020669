@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
-<head>
+<html lang="th"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280">
 <title>ยืมหนังสือ – OHMMW Library</title>
@@ -124,12 +123,12 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
 
         <div class="field">
           <label for="member">รหัสสมาชิก</label>
-          <input id="member" name="member" type="text" inputmode="numeric" required placeholder="เช่น M0001">
+          <input id="member" name="member" type="text" inputmode="numeric" required="" placeholder="เช่น M0001">
         </div>
 
         <div class="field">
           <label for="book">รหัสหนังสือ / ISBN</label>
-          <input id="book" name="book" type="text" required placeholder="เช่น 978-616-...">
+          <input id="book" name="book" type="text" required="" placeholder="เช่น 978-616-...">
         </div>
 
         <div class="field full">
@@ -139,11 +138,7 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
 
         <div class="field">
           <label for="start">วันที่ยืม</label>
-          <input id="start" name="start" type="date" required>
-          <div class="chips" id="chips" hidden>
-            <button type="button" class="chip" data-offset="0">วันนี้</button>
-            <button type="button" class="chip" data-offset="1">พรุ่งนี้</button>
-          </div>
+          <input id="start" name="start" type="date" required="" min="2026-12-03">
         </div>
 
         <div class="field">
@@ -153,14 +148,7 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
             <option value="14">14 วัน</option>
           </select>
           <span class="hint">ระบบคำนวณวันกำหนดคืนให้อัตโนมัติ</span>
-        </div>
-
-        <div class="due" id="due" hidden aria-live="polite">
-          <div><small>กำหนดคืน</small><b id="dueDate">–</b></div>
-          <span id="dueLeft"></span>
-        </div>
-
-        <div class="field full">
+        </div><div class="field full">
           <label for="note">หมายเหตุ <small>(ไม่บังคับ)</small></label>
           <textarea id="note" name="note"></textarea>
         </div>
@@ -201,50 +189,7 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
     </aside>
 
   </main>
-<script>
-(function(){
-  var start=document.getElementById('start'),days=document.getElementById('days'),
-      chips=document.getElementById('chips'),due=document.getElementById('due'),
-      dueDate=document.getElementById('dueDate'),dueLeft=document.getElementById('dueLeft'),
-      form=start&&start.form;
-  if(!start||!days||!chips||!due)return;
 
-  function iso(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x}
-  function parse(v){var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
-  function addDays(d,n){var r=new Date(d.getFullYear(),d.getMonth(),d.getDate());r.setDate(r.getDate()+n);return r}
-  function diff(a,b){return Math.round((a-b)/86400000)}
 
-  var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  var buttons=chips.querySelectorAll('.chip');
 
-  start.min=iso(today);
-  if(!start.value)start.value=iso(today);
-  chips.hidden=false;
-
-  function update(){
-    if(!start.value){due.hidden=true;return}
-    var s=parse(start.value),n=+days.value,e=addDays(s,n),offset=diff(s,today);
-    dueDate.textContent=e.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-    dueLeft.textContent='ยืม '+n+' วัน · อีก '+diff(e,today)+' วันนับจากวันนี้';
-    due.hidden=false;
-    for(var i=0;i<buttons.length;i++){
-      buttons[i].setAttribute('aria-pressed',String(+buttons[i].getAttribute('data-offset')===offset));
-    }
-  }
-
-  for(var i=0;i<buttons.length;i++){
-    buttons[i].addEventListener('click',function(){
-      start.value=iso(addDays(today,+this.getAttribute('data-offset')));
-      update();
-    });
-  }
-  start.addEventListener('input',update);
-  start.addEventListener('change',update);
-  days.addEventListener('change',update);
-  if(form)form.addEventListener('reset',function(){setTimeout(function(){start.value=iso(today);update()},0)});
-
-  update();
-})();
-</script>
-</body>
-</html>
+</body></html>
