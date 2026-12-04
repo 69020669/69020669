@@ -48,6 +48,26 @@ td small{display:block;font-size:12px}
 
 html{min-width:1100px}
 body{max-width:1280px;margin-left:auto;margin-right:auto}
+/* หน้าประวัติ: แถบสรุปแนวนอน (38.2 : 61.8) + ตารางเต็มความกว้าง ต่างจากหน้าสมาชิกที่เป็นกล่องดำ/เทาสองฝั่ง */
+.layout{grid-template-columns:1fr;gap:32px}
+.sum{background:#fff;color:#000;border:2px solid #000;border-radius:32px;padding:32px 52px;flex-direction:row;align-items:center;gap:32px}
+.sum>div:first-child{flex:38.2 1 0}
+.stats{flex:61.8 1 0;margin:0;border-top:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.stats li{flex-direction:column-reverse;align-items:flex-start;gap:8px;padding:0 20px;border-bottom:0;border-left:1px solid #000}
+.list{background:#fff;border-radius:0;padding:32px 0 0;border-top:2px solid #000}
+.list h2{font-size:32px}
+td{border-bottom:1px solid #000}
+
+/* ตัวอย่าง 9 ช่อง: คอลัมน์ 38.2 | 23.6 | 38.2 × 3 แถว (แถว 1 = สถิติ 3 ช่อง, แถว 2 = บัญชี คร่อม 3 ช่อง, แถว 3 = ตาราง คร่อม 3 ช่อง) */
+.layout{display:block}
+.nine{display:grid;grid-template-columns:38.2fr 23.6fr 38.2fr;gap:32px;margin-bottom:32px}
+.nine .c{border:2px solid #000;border-radius:32px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;min-height:208px;background:#fff}
+.nine .c.dark{background:#000;color:#fff}
+.nine .c b{font-size:85px;line-height:1;font-weight:800}
+.nine .c small{font-size:16px}
+.nine .wide{grid-column:1 / 4;min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;background:#ececec;border-color:#ececec;padding:20px 32px}
+.nine .wide strong{font-size:32px}
+.list{border-top:2px solid #000}
 </style>
 </head>
 <body>
@@ -64,9 +84,11 @@ body{max-width:1280px;margin-left:auto;margin-right:auto}
 <main>
   <section class="title"><h1><b>ประวัติ</b><i>การยืมของฉัน</i></h1></section>
   <section class="layout">
-    <aside class="sum" aria-label="สรุป">
-      <div><div class="lab">บัญชี</div><div class="who" id="who">วราภรณ์ สุขสันต์ · M002</div></div>
-      <ul class="stats" id="stats"><li><span>ยืมทั้งหมด<small>ครั้ง</small></span><b>5</b></li><li><span>กำลังยืม<small>เล่ม</small></span><b>2</b></li><li><span>คืนแล้ว<small>เล่ม</small></span><b>3</b></li><li><span>ค่าปรับรวม<small>บาท</small></span><b>15</b></li></ul>
+    <aside class="nine" aria-label="สรุป">
+      <div class="c c1"><span class="lab">ยืมทั้งหมด</span><b>5</b><small>ครั้ง</small></div>
+      <div class="c c2 dark"><span class="lab">กำลังยืม</span><b>2</b><small>เล่ม</small></div>
+      <div class="c c3"><span class="lab">ค่าปรับรวม</span><b>15</b><small>บาท</small></div>
+      <div class="c wide"><span class="lab">บัญชี</span> <strong>วราภรณ์ สุขสันต์ · M002</strong></div>
     </aside>
     <section class="list" aria-labelledby="ht">
       <h2 id="ht">รายการทั้งหมด</h2>
