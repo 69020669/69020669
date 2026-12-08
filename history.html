@@ -4,101 +4,138 @@
 <meta name="viewport" content="width=1280">
 <title>ประวัติ – OHMMW Library</title>
 <style>
-/* ขาว–ดำ · ไม่มีอนิเมชัน · สัดส่วนทอง 38.2 : 61.8 · สเกล .382 .618 1 1.618 2.618 */
+/* OHMMW Library · HTML + CSS ล้วน (ไม่มี JavaScript) · ขาว–ดำ · ไม่มีอนิเมชัน
+   สเกลทอง ระยะห่าง 8·12·20·32·52·85 ฟอนต์ 12·16·20·32·52·85 คอลัมน์ 61.8:38.2
+   สีเน้น (ดำ) ไม่เกิน 20% · สีรอง (เทา) ~30% · สีหลัก (ขาว) ~60% */
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;font-size:20px;background:#fff;color:#000;line-height:1.618;padding-bottom:52px}
+html{min-width:1100px}
+body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;font-size:20px;background:#fff;color:#000;line-height:1.618;max-width:1280px;margin:0 auto;padding-bottom:52px}
+.sr{position:absolute;left:-999px}
+:focus-visible{outline:2px solid #000;outline-offset:3px}
 header{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:20px 32px;border-bottom:1px solid #000}
+header a.brand{color:#000;text-decoration:none}
 header strong{font-size:32px;letter-spacing:.382em}
 header small{font-size:12px;letter-spacing:.2em}
-header a.brand{color:#000;text-decoration:none}
-nav ul{display:flex;gap:0;list-style:none;flex-wrap:wrap}
+nav ul{display:flex;list-style:none;flex-wrap:wrap}
 nav li + li{border-left:1px solid #000}
 nav a{display:block;padding:12px 20px;color:#000;text-decoration:none}
-nav a:hover{text-decoration:underline}
-nav a[aria-current="page"]{background:#000;color:#fff}
-main{max-width:1380px;margin:0 auto;padding:52px 32px}
-.title{margin-bottom:32px}
+nav a:hover{font-weight:800}
+nav a[aria-current="page"]{background:#fff;color:#000;font-weight:800}
+.title{padding:52px 32px 0}
 .title h1{font-size:clamp(52px,7vw,85px);line-height:1.1;letter-spacing:-.02em}
 .title h1 b{display:block;font-weight:800}
 .title h1 i{display:block;font-weight:300}
-.layout{display:grid;grid-template-columns:38.2fr 61.8fr;gap:32px;align-items:stretch}
-.sum{background:#000;color:#fff;border-radius:32px;padding:52px;display:flex;flex-direction:column;gap:32px}
-.lab{font-size:12px;font-weight:700;letter-spacing:.2em}
-.who{font-size:32px;font-weight:800;line-height:1.2;word-break:break-word}
-.stats{list-style:none;border-top:1px solid #fff;margin-top:auto}
-.stats li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:13px 0;border-bottom:1px solid #fff}
-.stats b{font-size:52px;font-weight:800;line-height:1}
-.stats small{font-size:16px;display:block}
-.list{background:#ececec;border-radius:32px;padding:52px;min-width:0}
-.list h2{font-size:32px;margin-bottom:20px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
-.chip{font:inherit;font-size:16px;cursor:pointer;background:#fff;color:#000;border:1px solid #000;border-radius:99px;padding:8px 20px}
-.chip[aria-pressed="true"]{background:#000;color:#fff}
-.chip:focus-visible{outline:3px solid #000;outline-offset:2px}
+main{padding:32px}
+.card{background:#fff;border:1px solid #000;border-radius:32px;padding:52px;min-width:0}
+.card h2{font-size:32px;line-height:1.3;margin-bottom:32px}
+.layout{display:grid;grid-template-columns:61.8fr 38.2fr;gap:32px}
+.btn{font:inherit;font-size:20px;line-height:1.618;cursor:pointer;background:#fff;color:#000;font-weight:800;border:1px solid #000;padding:20px 52px;border-radius:99px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn.ghost{background:transparent;color:#000;font-weight:400;border-width:1px;padding:20px 52px}
+.btn.inv{background:#fff;color:#000;border-color:#000}
+.btn.sm{font-size:16px;padding:8px 20px}
+/* Prevention: ข้อมูลยังไม่ครบ ปุ่มยืนยันกดไม่ได้ (ใช้ :invalid ของฟอร์มเอง ไม่ต้องใช้สคริปต์) */
+form:invalid .go{background:#fff;color:#000;border:1px dashed #000;pointer-events:none}
+.no{display:none}
+form:invalid .no{display:inline}
+fieldset{border:0;display:grid;grid-template-columns:1fr 1fr;gap:32px 20px;min-width:0}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field.full{grid-column:1 / 3}
+label,.lbl{font-size:16px;font-weight:700}
+label small,.lbl small{font-weight:400}
+input,select,textarea{font:inherit;color:#000;background:#fff;border:1px solid #000;border-radius:12px;padding:12px 20px;width:100%}
+textarea{min-height:85px;resize:vertical}
+/* Detection: ช่องที่ผิดถูกเน้นเส้นหนา + ข้อความแจ้งทันทีหลังผู้ใช้แตะช่อง */
+select:user-invalid,input:user-invalid,textarea:user-invalid{border-width:2px;padding:11px 19px}
+.msg{display:none;font-size:16px;font-weight:700}
+.msg::before{content:"⚠ "}
+select:user-invalid ~ .msg,input:user-invalid ~ .msg{display:block}
+.hint{font-size:16px}
+.fixed{background:#fff;border:1px dashed #000;border-radius:12px;padding:12px 20px;min-height:52px}
+.fixed b{font-weight:800}
+.fixed small{display:block;font-size:16px;line-height:1.4}
+.actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.why{font-size:16px;margin-top:12px;min-height:26px}
+.track{height:12px;border:1px solid #000;border-radius:99px;background:#fff;overflow:hidden;margin-top:8px}
+.fill{height:100%;background:#000}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{position:relative;font-weight:400;font-size:16px;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
+.opt span{display:block;background:#fff;border:1px solid #000;border-radius:99px;padding:8px 32px}
+.opt input:checked + span{font-weight:800}
+.opt input:focus-visible{outline:0}
+.opt input:focus-visible + span{outline:2px solid #000;outline-offset:3px}
+.badge{display:inline-block;font-size:12px;line-height:1.618;padding:0 12px;border:1px solid #000;border-radius:99px;background:#fff;color:#000;white-space:nowrap}
+.badge.dark{font-weight:800}
 .tw{overflow-x:auto}
 table{width:100%;min-width:34rem;border-collapse:collapse;font-size:16px}
 th{text-align:left;font-size:12px;padding:12px 12px 12px 0;border-bottom:2px solid #000;white-space:nowrap}
-td{padding:13px 12px 13px 0;border-bottom:1px solid #999;vertical-align:top}
+td{padding:12px 12px 12px 0;border-bottom:1px solid #000;vertical-align:top}
 td small{display:block;font-size:12px}
-.badge{display:inline-block;font-size:12px;padding:.1rem 13px;border:1px solid #000;border-radius:99px;background:#fff;white-space:nowrap}
-.badge.dark{background:#000;color:#fff}
-.empty{background:#fff;border-radius:20px;padding:32px;text-align:center}
-.btn{background:#000;color:#fff;text-decoration:none;font-size:16px;padding:8px 20px;border-radius:99px}
 .note{font-size:16px;margin-top:20px}
+aside.card{display:flex;flex-direction:column}
+.rules{list-style:none;border-top:1px solid #000;margin-bottom:52px}
+.rules li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #000}
+.rules b{font-weight:800;white-space:nowrap}
+.steps{margin:0 0 52px 32px}
+.steps li{margin-bottom:12px}
+.tips{background:#fff;border:1px solid #000;border-radius:20px;padding:32px;margin-top:auto}
+.tips h3{font-size:20px;margin-bottom:12px}
+.tips ul{margin-left:32px;font-size:16px}
+.tips li{margin-bottom:8px}
+/* ปุ่มกรองแบบ radio + label (แทน JavaScript) */
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.fchips label{font-size:16px;font-weight:400;cursor:pointer;background:#fff;border:1px solid #000;border-radius:99px;padding:8px 20px}
 
-html{min-width:1100px}
-body{max-width:1280px;margin-left:auto;margin-right:auto}
-/* หน้าประวัติ: แถบสรุปแนวนอน (38.2 : 61.8) + ตารางเต็มความกว้าง ต่างจากหน้าสมาชิกที่เป็นกล่องดำ/เทาสองฝั่ง */
-.layout{grid-template-columns:1fr;gap:32px}
-.sum{background:#fff;color:#000;border:2px solid #000;border-radius:32px;padding:32px 52px;flex-direction:row;align-items:center;gap:32px}
-.sum>div:first-child{flex:38.2 1 0}
-.stats{flex:61.8 1 0;margin:0;border-top:0;display:grid;grid-template-columns:repeat(4,1fr)}
-.stats li{flex-direction:column-reverse;align-items:flex-start;gap:8px;padding:0 20px;border-bottom:0;border-left:1px solid #000}
-.list{background:#fff;border-radius:0;padding:32px 0 0;border-top:2px solid #000}
-.list h2{font-size:32px}
-td{border-bottom:1px solid #000}
-
-/* ตัวอย่าง 9 ช่อง: คอลัมน์ 38.2 | 23.6 | 38.2 × 3 แถว (แถว 1 = สถิติ 3 ช่อง, แถว 2 = บัญชี คร่อม 3 ช่อง, แถว 3 = ตาราง คร่อม 3 ช่อง) */
-.layout{display:block}
+/* 9 ช่อง: 38.2 | 23.6 | 38.2 · ซ้ายบน = "กำลังยืม" ข้อมูลที่สำคัญที่สุด */
+.lab{font-size:12px;font-weight:700;letter-spacing:.2em}
 .nine{display:grid;grid-template-columns:38.2fr 23.6fr 38.2fr;gap:32px;margin-bottom:32px}
-.nine .c{border:2px solid #000;border-radius:32px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;min-height:208px;background:#fff}
-.nine .c.dark{background:#000;color:#fff}
+.nine .c{border:1px solid #000;border-radius:32px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;min-height:208px;background:#fff}
+.nine .c.dark{font-weight:800}
 .nine .c b{font-size:85px;line-height:1;font-weight:800}
 .nine .c small{font-size:16px}
-.nine .wide{grid-column:1 / 4;min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;background:#ececec;border-color:#ececec;padding:20px 32px}
+.nine .wide{grid-column:1 / 4;min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;background:#fff;border-color:#000;padding:20px 32px}
 .nine .wide strong{font-size:32px}
-.list{border-top:2px solid #000}
+.list{border-top:2px solid #000;padding-top:32px}
+.list h2{font-size:32px;margin-bottom:20px}
+.fine{white-space:nowrap}
+/* กรองด้วย radio + :has() ไม่ใช้ JavaScript */
+.list:has(#f-active:checked) tr[data-s]:not([data-s~="active"]),
+.list:has(#f-done:checked) tr[data-s]:not([data-s~="done"]),
+.list:has(#f-late:checked) tr[data-s]:not([data-s~="late"]){display:none}
+.list:has(#f-all:checked) label[for="f-all"],.list:has(#f-active:checked) label[for="f-active"],.list:has(#f-done:checked) label[for="f-done"],.list:has(#f-late:checked) label[for="f-late"]{font-weight:800}
+.list:has(#f-all:focus-visible) label[for="f-all"],.list:has(#f-active:focus-visible) label[for="f-active"],.list:has(#f-done:focus-visible) label[for="f-done"],.list:has(#f-late:focus-visible) label[for="f-late"]{outline:2px solid #000;outline-offset:3px}
 </style>
-</head>
-<body>
+</head><body>
 <header>
   <a class="brand" href="index.html"><strong>OHMMW</strong><br><small>LIBRARY · ระบบยืมคืนหนังสือ</small></a>
-  <nav aria-label="เมนูหลัก"><ul>
-    <li><a href="borrow.html">ยืมหนังสือ</a></li>
-    <li><a href="return.html">คืนหนังสือ</a></li>
-    <li><a href="#books">หนังสือ</a></li>
-    <li><a href="member.html">สมาชิก</a></li>
-    <li><a href="history.html" aria-current="page">ประวัติ</a></li>
-  </ul></nav>
+  <nav aria-label="เมนูหลัก"><ul><li><a href="borrow.html">ยืมหนังสือ</a></li><li><a href="return.html">คืนหนังสือ</a></li><li><a href="books.html">หนังสือ</a></li><li><a href="member.html">สมาชิก</a></li><li><a href="history.html" aria-current="page">ประวัติ</a></li></ul></nav>
 </header>
+<section class="title"><h1><b>ประวัติ</b><i>การยืมของฉัน</i></h1></section>
 <main>
-  <section class="title"><h1><b>ประวัติ</b><i>การยืมของฉัน</i></h1></section>
-  <section class="layout">
-    <aside class="nine" aria-label="สรุป">
-      <div class="c c1"><span class="lab">ยืมทั้งหมด</span><b>5</b><small>ครั้ง</small></div>
-      <div class="c c2 dark"><span class="lab">กำลังยืม</span><b>2</b><small>เล่ม</small></div>
-      <div class="c c3"><span class="lab">ค่าปรับรวม</span><b>15</b><small>บาท</small></div>
-      <div class="c wide"><span class="lab">บัญชี</span> <strong>นนทพัทธ์ สุวรรณก้อน · M002</strong></div>
-    </aside>
-    <section class="list" aria-labelledby="ht">
-      <h2 id="ht">รายการทั้งหมด</h2>
-      <div class="chips" role="group" aria-label="กรองรายการ" id="chips"><button type="button" class="chip" data-f="all" aria-pressed="true">ทั้งหมด (5)</button><button type="button" class="chip" data-f="active" aria-pressed="false">กำลังยืม (2)</button><button type="button" class="chip" data-f="done" aria-pressed="false">คืนแล้ว (3)</button><button type="button" class="chip" data-f="late" aria-pressed="false">เกินกำหนด (1)</button></div>
-      <div id="out"><div class="tw"><table><thead><tr><th>ชื่อหนังสือ</th><th>วันที่ยืม</th><th>กำหนดคืน</th><th>วันที่คืน</th><th>สถานะ</th><th>ค่าปรับ</th></tr></thead><tbody><tr><td>ลูกอีสาน<small>B1</small></td><td>27 พ.ย. 2569</td><td>4 ธ.ค. 2569</td><td>–</td><td><span class="badge">กำลังยืม</span></td><td>–</td></tr><tr><td>สี่แผ่นดิน<small>B4</small></td><td>21 พ.ย. 2569</td><td>6 ธ.ค. 2569</td><td>–</td><td><span class="badge">กำลังยืม</span></td><td>–</td></tr><tr><td>เจ้าชายน้อย<small>B5</small></td><td>3 พ.ย. 2569</td><td>10 พ.ย. 2569</td><td>9 พ.ย. 2569</td><td><span class="badge">คืนแล้ว</span></td><td>–</td></tr><tr><td>ปรัชญาชีวิต<small>B6</small></td><td>19 ต.ค. 2569</td><td>26 ต.ค. 2569</td><td>29 ต.ค. 2569</td><td><span class="badge">คืนช้า 3 วัน</span></td><td>15 บาท</td></tr><tr><td>ปีศาจ<small>B2</small></td><td>24 ก.ย. 2569</td><td>1 ต.ค. 2569</td><td>1 ต.ค. 2569</td><td><span class="badge">คืนแล้ว</span></td><td>–</td></tr></tbody></table></div></div>
-      <p class="note">ค่าปรับ 5 บาท/วัน นับจากวันกำหนดคืนถึงวันที่คืนจริง (หรือถึงวันนี้ หากยังไม่คืน)</p>
-    </section>
+  <aside class="nine" aria-label="สรุป">
+    <div class="c dark"><span class="lab">กำลังยืม</span><b>2</b><small>เล่ม</small></div>
+    <div class="c"><span class="lab">ยืมทั้งหมด</span><b>5</b><small>ครั้ง</small></div>
+    <div class="c"><span class="lab">ค่าปรับรวม</span><b>45</b><small>บาท (รวมที่ยังเดินอยู่)</small></div>
+    <div class="c wide"><span class="lab">บัญชี</span> <strong>นนทพัทธ์ สุวรรณก้อน · M002</strong></div>
+  </aside>
+
+  <section class="list" aria-labelledby="ht">
+    <h2 id="ht">รายการทั้งหมด</h2>
+    <input class="sr" type="radio" name="f" id="f-all" checked><input class="sr" type="radio" name="f" id="f-active"><input class="sr" type="radio" name="f" id="f-done"><input class="sr" type="radio" name="f" id="f-late">
+    <div class="fchips" role="group" aria-label="กรองรายการ">
+      <label for="f-all">ทั้งหมด (5)</label><label for="f-active">กำลังยืม (2)</label><label for="f-done">คืนแล้ว (3)</label><label for="f-late">เกินกำหนด (3)</label>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>ชื่อหนังสือ</th><th>วันที่ยืม</th><th>กำหนดคืน</th><th>วันที่คืน</th><th>สถานะ</th><th>ค่าปรับ</th></tr></thead>
+      <tbody>
+        <tr data-s="active late"><td>ลูกอีสาน<small>B001</small></td><td>27 พ.ย. 2569</td><td>4 ธ.ค. 2569</td><td>–</td><td><span class="badge dark">เกินกำหนด 4 วัน</span></td><td class="fine">20 บาท</td></tr>
+        <tr data-s="active late"><td>สี่แผ่นดิน<small>B004</small></td><td>22 พ.ย. 2569</td><td>6 ธ.ค. 2569</td><td>–</td><td><span class="badge dark">เกินกำหนด 2 วัน</span></td><td class="fine">10 บาท</td></tr>
+        <tr data-s="done"><td>เจ้าชายน้อย<small>B005</small></td><td>3 พ.ย. 2569</td><td>10 พ.ย. 2569</td><td>9 พ.ย. 2569</td><td><span class="badge">คืนแล้ว</span></td><td class="fine">–</td></tr>
+        <tr data-s="done late"><td>ปรัชญาชีวิต<small>B006</small></td><td>19 ต.ค. 2569</td><td>26 ต.ค. 2569</td><td>29 ต.ค. 2569</td><td><span class="badge dark">คืนช้า 3 วัน</span></td><td class="fine">15 บาท</td></tr>
+        <tr data-s="done"><td>ปีศาจ<small>B002</small></td><td>24 ก.ย. 2569</td><td>1 ต.ค. 2569</td><td>1 ต.ค. 2569</td><td><span class="badge">คืนแล้ว</span></td><td class="fine">–</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">ค่าปรับ 5 บาท/วัน นับจากวันกำหนดคืนถึงวันที่คืนจริง (หรือถึงวันนี้ หากยังไม่คืน) · ข้อมูล ณ 8 ธ.ค. 2569</p>
   </section>
 </main>
-
-
-
 </body></html>
