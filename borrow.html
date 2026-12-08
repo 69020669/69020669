@@ -137,11 +137,12 @@ fieldset:has(#d7:checked) .d14,fieldset:has(#d14:checked) .d7{display:none}
       </div>
 
       <!-- Elimination: วันที่ยืม = วันนี้ ระบบกำหนดให้ ไม่ให้กรอกผิด -->
-      <div class="field">
-        <span class="lbl">วันที่ยืม</span>
-        <div class="fixed"><b>8 ธ.ค. 2569</b><small>วันนี้ (ระบบกำหนดให้)</small></div>
-        <input type="hidden" name="start" value="2026-12-08">
-      </div>
+     <div class="field">
+  <label for="start">วันที่ยืม</label>
+  <input type="date" id="start" name="start" value="2026-12-08" min="2026-12-08" required>
+  <span class="msg">ต้องเลือกวันที่ยืม</span>
+  <span class="hint">เลือกได้ตั้งแต่วันนี้เป็นต้นไป</span>
+</div>
 
       <div class="field">
         <span class="lbl" id="dayslbl">ระยะเวลายืม</span>
