@@ -3,193 +3,200 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280">
 <title>ยืมหนังสือ – OHMMW Library</title>
-
 <style>
-/* ขาว–ดำ (เทาเป็นเฉดของดำ) · ไม่มีอนิเมชัน · JavaScript ใช้เฉพาะลูกเล่นช่องวันที่ยืม · สเกล 0.382 · 0.618 · 1 · 1.618 · 2.618 */
+/* OHMMW Library · HTML + CSS ล้วน (ไม่มี JavaScript) · ขาว–ดำ · ไม่มีอนิเมชัน
+   สเกลทอง ระยะห่าง 8·12·20·32·52·85 ฟอนต์ 12·16·20·32·52·85 คอลัมน์ 61.8:38.2
+   สีเน้น (ดำ) ไม่เกิน 20% · สีรอง (เทา) ~30% · สีหลัก (ขาว) ~60% */
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;font-size:20px;background:#fff;color:#000;line-height:1.618}
-
-/* ---------- HEADER ---------- */
+html{min-width:1100px}
+body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;font-size:20px;background:#fff;color:#000;line-height:1.618;max-width:1280px;margin:0 auto;padding-bottom:52px}
+.sr{position:absolute;left:-999px}
+:focus-visible{outline:2px solid #000;outline-offset:3px}
 header{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:20px 32px;border-bottom:1px solid #000}
+header a.brand{color:#000;text-decoration:none}
 header strong{font-size:32px;letter-spacing:.382em}
 header small{font-size:12px;letter-spacing:.2em}
-nav ul{display:flex;gap:0;list-style:none;flex-wrap:wrap}
+nav ul{display:flex;list-style:none;flex-wrap:wrap}
 nav li + li{border-left:1px solid #000}
 nav a{display:block;padding:12px 20px;color:#000;text-decoration:none}
-nav a:hover{text-decoration:underline}
-nav a[aria-current="page"]{background:#000;color:#fff}
-
-/* ---------- หัวข้อหน้า ---------- */
+nav a:hover{font-weight:800}
+nav a[aria-current="page"]{background:#fff;color:#000;font-weight:800}
 .title{padding:52px 32px 0}
 .title h1{font-size:clamp(52px,7vw,85px);line-height:1.1;letter-spacing:-.02em}
 .title h1 b{display:block;font-weight:800}
 .title h1 i{display:block;font-weight:300}
-
-/* ---------- เนื้อหา: 2 คอลัมน์ 61.8 : 38.2 ---------- */
-.layout{display:grid;grid-template-columns:61.8fr 38.2fr;gap:32px;padding:32px}
-.card{background:#ececec;border-radius:32px;padding:52px}
+main{padding:32px}
+.card{background:#fff;border:1px solid #000;border-radius:32px;padding:52px;min-width:0}
 .card h2{font-size:32px;line-height:1.3;margin-bottom:32px}
-
-/* ---------- ฟอร์ม ---------- */
-fieldset{border:0;display:grid;grid-template-columns:1fr 1fr;gap:32px 20px}
-.field{display:flex;flex-direction:column;gap:8px}
+.layout{display:grid;grid-template-columns:61.8fr 38.2fr;gap:32px}
+.btn{font:inherit;font-size:20px;line-height:1.618;cursor:pointer;background:#fff;color:#000;font-weight:800;border:1px solid #000;padding:20px 52px;border-radius:99px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn.ghost{background:transparent;color:#000;font-weight:400;border-width:1px;padding:20px 52px}
+.btn.inv{background:#fff;color:#000;border-color:#000}
+.btn.sm{font-size:16px;padding:8px 20px}
+/* Prevention: ข้อมูลยังไม่ครบ ปุ่มยืนยันกดไม่ได้ (ใช้ :invalid ของฟอร์มเอง ไม่ต้องใช้สคริปต์) */
+form:invalid .go{background:#fff;color:#000;border:1px dashed #000;pointer-events:none}
+.no{display:none}
+form:invalid .no{display:inline}
+fieldset{border:0;display:grid;grid-template-columns:1fr 1fr;gap:32px 20px;min-width:0}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .field.full{grid-column:1 / 3}
-label{font-size:16px;font-weight:700}
-label small{font-weight:400}
-input,select,textarea{
-  font:inherit;color:#000;background:#fff;
-  border:1px solid #000;border-radius:12px;
-  padding:12px 20px;width:100%;
-}
+label,.lbl{font-size:16px;font-weight:700}
+label small,.lbl small{font-weight:400}
+input,select,textarea{font:inherit;color:#000;background:#fff;border:1px solid #000;border-radius:12px;padding:12px 20px;width:100%}
 textarea{min-height:85px;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:2px solid #000;outline-offset:3px}
+/* Detection: ช่องที่ผิดถูกเน้นเส้นหนา + ข้อความแจ้งทันทีหลังผู้ใช้แตะช่อง */
+select:user-invalid,input:user-invalid,textarea:user-invalid{border-width:2px;padding:11px 19px}
+.msg{display:none;font-size:16px;font-weight:700}
+.msg::before{content:"⚠ "}
+select:user-invalid ~ .msg,input:user-invalid ~ .msg{display:block}
 .hint{font-size:16px}
-.actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:52px}
-.btn{
-  font:inherit;font-size:20px;cursor:pointer;
-  background:#000;color:#fff;border:1px solid #000;
-  padding:20px 52px;border-radius:99px;
-}
-.btn.ghost{background:transparent;color:#000}
+.fixed{background:#fff;border:1px dashed #000;border-radius:12px;padding:12px 20px;min-height:52px}
+.fixed b{font-weight:800}
+.fixed small{display:block;font-size:16px;line-height:1.4}
+.actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.why{font-size:16px;margin-top:12px;min-height:26px}
+.track{height:12px;border:1px solid #000;border-radius:99px;background:#fff;overflow:hidden;margin-top:8px}
+.fill{height:100%;background:#000}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{position:relative;font-weight:400;font-size:16px;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
+.opt span{display:block;background:#fff;border:1px solid #000;border-radius:99px;padding:8px 32px}
+.opt input:checked + span{font-weight:800}
+.opt input:focus-visible{outline:0}
+.opt input:focus-visible + span{outline:2px solid #000;outline-offset:3px}
+.badge{display:inline-block;font-size:12px;line-height:1.618;padding:0 12px;border:1px solid #000;border-radius:99px;background:#fff;color:#000;white-space:nowrap}
+.badge.dark{font-weight:800}
+.tw{overflow-x:auto}
+table{width:100%;min-width:34rem;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-size:12px;padding:12px 12px 12px 0;border-bottom:2px solid #000;white-space:nowrap}
+td{padding:12px 12px 12px 0;border-bottom:1px solid #000;vertical-align:top}
+td small{display:block;font-size:12px}
+.note{font-size:16px;margin-top:20px}
+aside.card{display:flex;flex-direction:column}
+.rules{list-style:none;border-top:1px solid #000;margin-bottom:52px}
+.rules li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #000}
+.rules b{font-weight:800;white-space:nowrap}
+.steps{margin:0 0 52px 32px}
+.steps li{margin-bottom:12px}
+.tips{background:#fff;border:1px solid #000;border-radius:20px;padding:32px;margin-top:auto}
+.tips h3{font-size:20px;margin-bottom:12px}
+.tips ul{margin-left:32px;font-size:16px}
+.tips li{margin-bottom:8px}
+/* ปุ่มกรองแบบ radio + label (แทน JavaScript) */
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.fchips label{font-size:16px;font-weight:400;cursor:pointer;background:#fff;border:1px solid #000;border-radius:99px;padding:8px 20px}
 
-/* ---------- ลูกเล่นวันที่ยืม ---------- */
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips[hidden],.due[hidden]{display:none}
-.chip{font:inherit;font-size:16px;cursor:pointer;background:#fff;color:#000;border:1px solid #000;border-radius:99px;padding:8px 20px}
-.chip[aria-pressed="true"]{background:#000;color:#fff}
-.chip:focus-visible{outline:2px solid #000;outline-offset:3px}
 .due{grid-column:1 / 3;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-top:1px solid #000;border-bottom:1px solid #000;padding:20px 0}
 .due small{font-size:16px}
 .due b{display:block;font-size:32px;font-weight:800;line-height:1.3}
 .due span{font-size:16px}
-
-/* ---------- กติกา / ขั้นตอน ---------- */
-.rules{list-style:none;border-top:1px solid #000}
-.rules li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #000}
-.rules b{font-weight:800;white-space:nowrap}
-.steps{margin:0 0 0 32px}
-.steps li{margin-bottom:12px}
-.card h2 + .rules{margin-bottom:52px}
-
-
-/* ---------- แผงขวา: ข้อควรรู้ ---------- */
-aside.card{display:flex;flex-direction:column}
-.steps{margin-bottom:52px}
-.tips{background:#fff;border-radius:20px;padding:32px;margin-top:auto}
-.tips h3{font-size:20px;margin-bottom:12px}
-.tips ul{margin-left:32px;font-size:16px}
-.tips li{margin-bottom:8px}
-
-/* จอเล็ก: ยุบเป็นคอลัมน์เดียว */
-
-html{min-width:1100px}
-body{max-width:1280px;margin-left:auto;margin-right:auto}
+/* กำหนดคืนเปลี่ยนตามตัวเลือก 7/14 วัน ด้วย :has() */
+fieldset:has(#d7:checked) .d14,fieldset:has(#d14:checked) .d7{display:none}
 </style>
-</head>
+</head><body>
+<header>
+  <a class="brand" href="index.html"><strong>OHMMW</strong><br><small>LIBRARY · ระบบยืมคืนหนังสือ</small></a>
+  <nav aria-label="เมนูหลัก"><ul><li><a href="borrow.html" aria-current="page">ยืมหนังสือ</a></li><li><a href="return.html">คืนหนังสือ</a></li><li><a href="books.html">หนังสือ</a></li><li><a href="member.html">สมาชิก</a></li><li><a href="history.html">ประวัติ</a></li></ul></nav>
+</header>
+<section class="title" id="borrow"><h1><b>ยืมหนังสือ</b><i>เลือกให้ครบ ระบบกันพลาดให้</i></h1></section>
+<main class="layout">
+  <form class="card" action="history.html" method="get">
+    <h2>ข้อมูลการยืม</h2>
+    <fieldset>
+      <legend class="sr">ข้อมูลการยืมหนังสือ</legend>
 
-<body>
-  <header>
-    <div>
-      <strong>OHMMW</strong><br>
-      <small>LIBRARY · ระบบยืมคืนหนังสือ</small>
+      <!-- Elimination: ผู้ยืมมาจากบัญชีที่ใช้งานอยู่ ไม่ต้องกรอก -->
+      <div class="field">
+        <span class="lbl">ผู้ยืม</span>
+        <div class="fixed"><b>M002 · นนทพัทธ์ สุวรรณก้อน</b><small>ยืมอยู่ 2 / 5 เล่ม · ยืมเพิ่มได้อีก 3 เล่ม</small></div>
+        
+        <input type="hidden" name="member" value="M002">
+      </div>
+
+      <!-- Replacement + Prevention: เลือกจากรายการ เล่มที่ไม่ว่างเลือกไม่ได้ -->
+      <div class="field">
+        <label for="book">หนังสือ</label>
+        <select id="book" name="book" required>
+          <option value="">— เลือกหนังสือ —</option>
+          <optgroup label="ว่าง (6)">
+            <option value="B002">B002 · ปีศาจ</option>
+            <option value="B005">B005 · เจ้าชายน้อย</option>
+            <option value="B006">B006 · ปรัชญาชีวิต</option>
+            <option value="B007">B007 · ประวัติศาสตร์ไทยสมัยใหม่</option>
+            <option value="B009">B009 · นิทานพื้นบ้านภาคเหนือ</option>
+            <option value="B010">B010 · คู่มือเขียนโปรแกรมเบื้องต้น</option>
+          </optgroup>
+          <optgroup label="ไม่ว่าง (4)">
+            <option disabled>B001 · ลูกอีสาน (ถูกยืมอยู่)</option>
+            <option disabled>B003 · ข้างหลังภาพ (ถูกยืมอยู่)</option>
+            <option disabled>B004 · สี่แผ่นดิน (ถูกยืมอยู่)</option>
+            <option disabled>B008 · คณิตศาสตร์รอบตัว (ถูกยืมอยู่)</option>
+          </optgroup>
+        </select>
+        <span class="msg">ต้องเลือกหนังสือก่อน</span>
+        <span class="hint">เลือกได้เฉพาะเล่มที่ว่าง</span>
+      </div>
+
+      <!-- Elimination: วันที่ยืม = วันนี้ ระบบกำหนดให้ ไม่ให้กรอกผิด -->
+      <div class="field">
+        <span class="lbl">วันที่ยืม</span>
+        <div class="fixed"><b>8 ธ.ค. 2569</b><small>วันนี้ (ระบบกำหนดให้)</small></div>
+        <input type="hidden" name="start" value="2026-12-08">
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="dayslbl">ระยะเวลายืม</span>
+        <div class="opts" role="radiogroup" aria-labelledby="dayslbl">
+          <label class="opt"><input type="radio" name="days" id="d7" value="7" checked><span>7 วัน</span></label>
+          <label class="opt"><input type="radio" name="days" id="d14" value="14"><span>14 วัน</span></label>
+        </div>
+        <span class="hint">ค่าเริ่มต้น 7 วัน · ระบบแสดงกำหนดคืนให้ด้านล่าง</span>
+      </div>
+
+      <div class="due">
+        <div>
+          <small>กำหนดคืน</small>
+          <b class="d7">วันอังคารที่ 15 ธ.ค. 2569</b>
+          <b class="d14">วันอังคารที่ 22 ธ.ค. 2569</b>
+        </div>
+        <span>เกินกำหนดปรับ 5 บาท/วัน</span>
+      </div>
+
+      <div class="field full">
+        <label for="note">หมายเหตุ <small>(ไม่บังคับ · ไม่เกิน 200 ตัวอักษร)</small></label>
+        <textarea id="note" name="note" maxlength="200"></textarea>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button class="btn go" type="submit">ยืนยันการยืม</button>
+      <button class="btn ghost" type="reset">ล้างข้อมูล</button>
     </div>
+    <p class="why"><span class="no">เลือกหนังสือก่อน จึงจะกดยืนยันได้</span></p>
+  </form>
 
-    <nav aria-label="เมนูหลัก">
+  <aside class="card" aria-label="กติกาและขั้นตอน">
+    <h2>กติกาการยืม</h2>
+    <ul class="rules">
+      <li><span>ยืมได้สูงสุด</span><b>5 เล่ม</b></li>
+      <li><span>ระยะเวลายืม</span><b>7 / 14 วัน</b></li>
+      <li><span>ต่ออายุได้</span><b>1 ครั้ง</b></li>
+      <li><span>ค่าปรับเกินกำหนด</span><b>5 บาท/วัน</b></li>
+    </ul>
+    <h2>ขั้นตอน</h2>
+    <ol class="steps">
+      <li>เลือกหนังสือที่ว่างจากรายการ</li>
+      <li>เลือกระยะเวลา 7 หรือ 14 วัน</li>
+      <li>ตรวจกำหนดคืน แล้วกดยืนยัน</li>
+    </ol>
+    <div class="tips">
+      <h3>ข้อควรรู้</h3>
       <ul>
-        <li><a href="borrow.html" aria-current="page">ยืมหนังสือ</a></li>
-        <li><a href="return.html">คืนหนังสือ</a></li>
-        <li><a href="#books">หนังสือ</a></li>
-        <li><a href="member.html">สมาชิก</a></li>
-        <li><a href="history.html">ประวัติ</a></li>
+        <li>ตรวจสภาพหนังสือก่อนรับ และแจ้งหากชำรุด</li>
+        <li>จำวันกำหนดคืนจากแถบ “กำหนดคืน” ในฟอร์ม</li>
+        <li>เก็บหนังสือให้สะอาด ไม่ขีดเขียน</li>
       </ul>
-    </nav>
-  </header>
-
-  <section class="title" id="borrow">
-    <h1>
-      <b>ยืมหนังสือ</b>
-      <i>กรอกข้อมูลให้ครบ</i>
-    </h1>
-  </section>
-
-  <main class="layout">
-
-    <!-- ฟอร์มยืม -->
-    <form class="card" action="#" method="post">
-      <h2>ข้อมูลการยืม</h2>
-
-      <fieldset>
-        <legend style="position:absolute;left:-999px">ข้อมูลการยืมหนังสือ</legend>
-
-        <div class="field">
-          <label for="member">รหัสสมาชิก</label>
-          <input id="member" name="member" type="text" inputmode="numeric" required="" placeholder="เช่น M0001">
-        </div>
-
-        <div class="field">
-          <label for="book">รหัสหนังสือ / ISBN</label>
-          <input id="book" name="book" type="text" required="" placeholder="เช่น 978-616-...">
-        </div>
-
-        <div class="field full">
-          <label for="title">ชื่อหนังสือ <small>(ไม่บังคับ ใช้ช่วยตรวจสอบ)</small></label>
-          <input id="title" name="title" type="text" placeholder="พิมพ์ชื่อหนังสือ">
-        </div>
-
-        <div class="field">
-          <label for="start">วันที่ยืม</label>
-          <input id="start" name="start" type="date" required="" min="2026-12-03">
-        </div>
-
-        <div class="field">
-          <label for="days">ระยะเวลายืม</label>
-          <select id="days" name="days">
-            <option value="7">7 วัน</option>
-            <option value="14">14 วัน</option>
-          </select>
-          <span class="hint">ระบบคำนวณวันกำหนดคืนให้อัตโนมัติ</span>
-        </div><div class="field full">
-          <label for="note">หมายเหตุ <small>(ไม่บังคับ)</small></label>
-          <textarea id="note" name="note"></textarea>
-        </div>
-      </fieldset>
-
-      <div class="actions">
-        <button class="btn" type="submit">ยืนยันการยืม</button>
-        <button class="btn ghost" type="reset">ล้างข้อมูล</button>
-      </div>
-    </form>
-
-    <!-- กติกา + ขั้นตอน -->
-    <aside class="card" aria-label="กติกาและขั้นตอน">
-      <h2>กติกาการยืม</h2>
-      <ul class="rules">
-        <li><span>ยืมได้สูงสุด</span><b>5 เล่ม</b></li>
-        <li><span>ระยะเวลายืม</span><b>7 / 14 วัน</b></li>
-        <li><span>ต่ออายุได้</span><b>1 ครั้ง</b></li>
-        <li><span>ค่าปรับเกินกำหนด</span><b>5 บาท/วัน</b></li>
-      </ul>
-
-      <h2>ขั้นตอน</h2>
-      <ol class="steps">
-        <li>กรอกรหัสสมาชิกและรหัสหนังสือ</li>
-        <li>เลือกวันที่ยืมและระยะเวลา</li>
-        <li>กดยืนยัน ระบบตรวจกติกาให้ทันที</li>
-      </ol>
-
-      <div class="tips">
-        <h3>ข้อควรรู้</h3>
-        <ul>
-          <li>ตรวจสภาพหนังสือก่อนรับ และแจ้งหากชำรุด</li>
-          <li>จำวันกำหนดคืนจากแถบ “กำหนดคืน” ในฟอร์ม</li>
-          <li>เก็บหนังสือให้สะอาด ไม่ขีดเขียน</li>
-        </ul>
-      </div>
-      
-    </aside>
-
-  </main>
-
-
-
+    </div>
+  </aside>
+</main>
 </body></html>
