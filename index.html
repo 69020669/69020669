@@ -3,106 +3,108 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280">
 <title>OHMMW Library – ระบบยืมคืนหนังสือ</title>
-
 <style>
-/* ขาว–ดำ (เทาเป็นเฉดของดำ) · ไม่มีอนิเมชัน · ไม่มี JavaScript */
+/* OHMMW Library · HTML + CSS ล้วน (ไม่มี JavaScript) · ขาว–ดำ · ไม่มีอนิเมชัน
+   สเกลทอง ระยะห่าง 8·12·20·32·52·85 ฟอนต์ 12·16·20·32·52·85 คอลัมน์ 61.8:38.2
+   สีเน้น (ดำ) ไม่เกิน 20% · สีรอง (เทา) ~30% · สีหลัก (ขาว) ~60% */
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;font-size:20px;background:#fff;color:#000;line-height:1.618}
-
-/* ---------- HEADER ---------- */
+html{min-width:1100px}
+body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;font-size:20px;background:#fff;color:#000;line-height:1.618;max-width:1280px;margin:0 auto;padding-bottom:52px}
+.sr{position:absolute;left:-999px}
+:focus-visible{outline:2px solid #000;outline-offset:3px}
 header{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:20px 32px;border-bottom:1px solid #000}
+header a.brand{color:#000;text-decoration:none}
 header strong{font-size:32px;letter-spacing:.382em}
 header small{font-size:12px;letter-spacing:.2em}
-nav ul{display:flex;gap:0;list-style:none;flex-wrap:wrap}
+nav ul{display:flex;list-style:none;flex-wrap:wrap}
 nav li + li{border-left:1px solid #000}
 nav a{display:block;padding:12px 20px;color:#000;text-decoration:none}
-nav a:hover{text-decoration:underline}
+nav a:hover{font-weight:800}
+nav a[aria-current="page"]{background:#fff;color:#000;font-weight:800}
+.title{padding:52px 32px 0}
+.title h1{font-size:clamp(52px,7vw,85px);line-height:1.1;letter-spacing:-.02em}
+.title h1 b{display:block;font-weight:800}
+.title h1 i{display:block;font-weight:300}
+main{padding:32px}
+.card{background:#fff;border:1px solid #000;border-radius:32px;padding:52px;min-width:0}
+.card h2{font-size:32px;line-height:1.3;margin-bottom:32px}
+.layout{display:grid;grid-template-columns:61.8fr 38.2fr;gap:32px}
+.btn{font:inherit;font-size:20px;line-height:1.618;cursor:pointer;background:#fff;color:#000;font-weight:800;border:1px solid #000;padding:20px 52px;border-radius:99px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn.ghost{background:transparent;color:#000;font-weight:400;border-width:1px;padding:20px 52px}
+.btn.inv{background:#fff;color:#000;border-color:#000}
+.btn.sm{font-size:16px;padding:8px 20px}
+/* Prevention: ข้อมูลยังไม่ครบ ปุ่มยืนยันกดไม่ได้ (ใช้ :invalid ของฟอร์มเอง ไม่ต้องใช้สคริปต์) */
+form:invalid .go{background:#fff;color:#000;border:1px dashed #000;pointer-events:none}
+.no{display:none}
+form:invalid .no{display:inline}
+fieldset{border:0;display:grid;grid-template-columns:1fr 1fr;gap:32px 20px;min-width:0}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field.full{grid-column:1 / 3}
+label,.lbl{font-size:16px;font-weight:700}
+label small,.lbl small{font-weight:400}
+input,select,textarea{font:inherit;color:#000;background:#fff;border:1px solid #000;border-radius:12px;padding:12px 20px;width:100%}
+textarea{min-height:85px;resize:vertical}
+/* Detection: ช่องที่ผิดถูกเน้นเส้นหนา + ข้อความแจ้งทันทีหลังผู้ใช้แตะช่อง */
+select:user-invalid,input:user-invalid,textarea:user-invalid{border-width:2px;padding:11px 19px}
+.msg{display:none;font-size:16px;font-weight:700}
+.msg::before{content:"⚠ "}
+select:user-invalid ~ .msg,input:user-invalid ~ .msg{display:block}
+.hint{font-size:16px}
+.fixed{background:#fff;border:1px dashed #000;border-radius:12px;padding:12px 20px;min-height:52px}
+.fixed b{font-weight:800}
+.fixed small{display:block;font-size:16px;line-height:1.4}
+.actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.why{font-size:16px;margin-top:12px;min-height:26px}
+.track{height:12px;border:1px solid #000;border-radius:99px;background:#fff;overflow:hidden;margin-top:8px}
+.fill{height:100%;background:#000}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{position:relative;font-weight:400;font-size:16px;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
+.opt span{display:block;background:#fff;border:1px solid #000;border-radius:99px;padding:8px 32px}
+.opt input:checked + span{font-weight:800}
+.opt input:focus-visible{outline:0}
+.opt input:focus-visible + span{outline:2px solid #000;outline-offset:3px}
+.badge{display:inline-block;font-size:12px;line-height:1.618;padding:0 12px;border:1px solid #000;border-radius:99px;background:#fff;color:#000;white-space:nowrap}
+.badge.dark{font-weight:800}
+.tw{overflow-x:auto}
+table{width:100%;min-width:34rem;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-size:12px;padding:12px 12px 12px 0;border-bottom:2px solid #000;white-space:nowrap}
+td{padding:12px 12px 12px 0;border-bottom:1px solid #000;vertical-align:top}
+td small{display:block;font-size:12px}
+.note{font-size:16px;margin-top:20px}
+aside.card{display:flex;flex-direction:column}
+.rules{list-style:none;border-top:1px solid #000;margin-bottom:52px}
+.rules li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #000}
+.rules b{font-weight:800;white-space:nowrap}
+.steps{margin:0 0 52px 32px}
+.steps li{margin-bottom:12px}
+.tips{background:#fff;border:1px solid #000;border-radius:20px;padding:32px;margin-top:auto}
+.tips h3{font-size:20px;margin-bottom:12px}
+.tips ul{margin-left:32px;font-size:16px}
+.tips li{margin-bottom:8px}
+/* ปุ่มกรองแบบ radio + label (แทน JavaScript) */
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.fchips label{font-size:16px;font-weight:400;cursor:pointer;background:#fff;border:1px solid #000;border-radius:99px;padding:8px 20px}
 
-/* ---------- HERO ---------- */
+/* ตาราง 9 ช่อง: ข้อความช่อง 1,1–1,3 · ปุ่มช่อง 2,2 */
 .hero{padding:52px 32px 32px}
 .hero h1{font-size:clamp(52px,7vw,85px);line-height:1.1;letter-spacing:-.02em}
 .hero h1 b{display:block;font-weight:800}
 .hero h1 i{display:block;font-weight:300}
-
-/* ---------- แผงเทาอ่อน: ตาราง 9 ช่อง (3×3) แบบสัดส่วนทอง ----------
-   คอลัมน์ 38.2% | 23.6% | 38.2%     แถว 38.2fr | 23.6fr | 38.2fr
-
-        ซ้าย 38.2%     กลาง 23.6%     ขวา 38.2%
-      ┌─────────────┬─────────────┬─────────────┐
- แถว 1│ ข้อความ ───────────────────────────────→ │  อยู่เหนือเส้นทอง 38.2%
- 38.2%│  (ช่อง 1,1 ถึง 1,3 จัดกึ่งกลาง)          │
-      ├─────────────┼─────────────┼─────────────┤  ← เส้นแบ่งทอง 38.2%
- แถว 2│  (ว่าง)     │   ปุ่ม      │   (ว่าง)    │  ปุ่มอยู่ใต้เส้นทอง ช่อง 2,2
- 23.6%│             │             │             │
-      ├─────────────┼─────────────┼─────────────┤
- แถว 3│  (ว่าง)     │   (ว่าง)    │   (ว่าง)    │  พื้นที่หายใจ
- 38.2%└─────────────┴─────────────┴─────────────┘                                   */
-.panel{
-  background:#ececec;
-  border-radius:32px;
-  padding:52px;
-  margin-top:32px;
-  min-height:26rem;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;
-}
-/* ข้อความ: คร่อมช่อง 1,1 – 1,3 ชิดเส้นทองด้านบน */
-.panel p.lead{
-  font-size:32px;
-  line-height:1.6;
-  max-width:38.2rem;
-}
-/* ปุ่ม: ช่อง 2,2 (กึ่งกลางแนวนอน) ชิดเส้นทองด้านล่าง */
-.btn{
-  margin-top:32px;
-  background:#000;color:#fff;text-decoration:none;
-  font-size:20px;
-  padding:20px 52px;
-  border-radius:99px;
-  white-space:nowrap;
-}
-
-/* จอเล็ก: ยุบเป็นคอลัมน์เดียว */
-
-nav a[aria-current="page"]{background:#000;color:#fff}
-html{min-width:1100px}
-body{max-width:1280px;margin-left:auto;margin-right:auto}
+.panel{background:#fff;border:1px solid #000;border-radius:32px;padding:52px;margin-top:32px;min-height:26rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.panel p.lead{font-size:32px;line-height:1.6;max-width:38.2rem}
+.panel .btn{margin-top:32px}
 </style>
-</head>
-
-<body>
-  <header>
-    <div>
-      <strong>OHMMW</strong><br>
-      <small>LIBRARY · ระบบยืมคืนหนังสือ</small>
-    </div>
-
-    <nav aria-label="เมนูหลัก">
-      <ul>
-        <li><a href="borrow.html">ยืมหนังสือ</a></li>
-        <li><a href="return.html">คืนหนังสือ</a></li>
-        <li><a href="#books">หนังสือ</a></li>
-        <li><a href="member.html">สมาชิก</a></li>
-        <li><a href="history.html">ประวัติ</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <section class="hero">
-    <h1>
-      <b>ยินดีต้อนรับ</b>
-      <i>สู่ห้องสมุด</i>
-    </h1>
-
-    <div class="panel">
-      <p class="lead">
-        ค้นหาหนังสือ ยืม และคืนได้ง่ายในที่เดียว
-        ระบบตรวจกติกาให้อัตโนมัติ จึงยืมคืนได้อย่างมั่นใจ
-        ไม่พลาดวันกำหนดคืน
-      </p>
-      <a class="btn" href="login.html">เริ่มต้นใช้งาน</a>
-    </div>
-  </section>
-
-
+</head><body>
+<header>
+  <a class="brand" href="index.html"><strong>OHMMW</strong><br><small>LIBRARY · ระบบยืมคืนหนังสือ</small></a>
+  <nav aria-label="เมนูหลัก"><ul><li><a href="borrow.html">ยืมหนังสือ</a></li><li><a href="return.html">คืนหนังสือ</a></li><li><a href="books.html">หนังสือ</a></li><li><a href="member.html">สมาชิก</a></li><li><a href="history.html">ประวัติ</a></li></ul></nav>
+</header>
+<section class="hero">
+  <h1><b>ยินดีต้อนรับ</b><i>สู่ห้องสมุด</i></h1>
+  <div class="panel">
+    <p class="lead">ค้นหาหนังสือ ยืม และคืนได้ง่ายในที่เดียว ระบบตรวจกติกาให้อัตโนมัติ จึงยืมคืนได้อย่างมั่นใจ ไม่พลาดวันกำหนดคืน</p>
+    <a class="btn" href="borrow.html">เริ่มต้นใช้งาน</a>
+  </div>
+</section>
 </body></html>
