@@ -30,7 +30,7 @@ main{padding:32px}
 .btn.ghost{background:transparent;color:#000;font-weight:400;border-width:1px;padding:20px 52px}
 .btn.inv{background:#fff;color:#000;border-color:#000}
 .btn.sm{font-size:16px;padding:8px 20px}
-/* Prevention: ข้อมูลยังไม่ครบ ปุ่มยืนยันกดไม่ได้ (ใช้ :invalid ของฟอร์มเอง ไม่ต้องใช้สคริปต์) */
+/* Prevention: ข้อมูลยังไม่ครบ ปุ่มยืนยันกดไม่ได้ (ใช้ :invalid ของฟอร์มเอง) */
 form:invalid .go{background:#fff;color:#000;border:1px dashed #000;pointer-events:none}
 .no{display:none}
 form:invalid .no{display:inline}
@@ -160,9 +160,13 @@ body:has(input[name="loan"]:checked) .fv-none{display:none}
           <span class="num" aria-hidden="true">2</span>
           <div class="fields">
             <h3 class="stitle">วันที่คืนและผลการตรวจ</h3>
-            <!-- Elimination: วันที่คืน = วันนี้ ระบบกำหนดให้ ไม่ต้องกรอก -->
-            <div class="field full"><span class="lbl">วันที่คืน</span><div class="fixed"><b>8 ธ.ค. 2569</b><small>วันนี้ (ระบบกำหนดให้)</small></div><input type="hidden" name="ret" value="2026-12-08"></div>
-            <!-- Detection: ผลตรวจค่าปรับแสดงทันทีเมื่อเลือกเล่ม -->
+            <!-- วันที่คืน: ค่าเริ่มต้น = วันนี้ แต่แก้ไขได้ (ห้ามเกินวันนี้) -->
+            <div class="field full">
+              <label for="ret">วันที่คืน <small>(ค่าเริ่มต้น = วันนี้ แก้ได้)</small></label>
+              <input type="date" id="ret" name="ret" value="2026-12-08" max="2026-12-08" required>
+              <span class="msg">เลือกวันที่คืน (ห้ามเกินวันนี้)</span>
+            </div>
+            <!-- Detection: ผลตรวจค่าปรับแสดงทันทีเมื่อเลือกเล่ม และคำนวณใหม่เมื่อเปลี่ยนวันที่ -->
             <div class="result r-none"><b>ผลการตรวจจะแสดงที่นี่หลังเลือกเล่ม</b></div>
             <div class="result r-l1" aria-live="polite"><small>ผลการตรวจ</small><b>เกินกำหนด 4 วัน · ปรับ 20 บาท</b><span>5 บาท × 4 วัน นับจาก 4 ธ.ค. 2569</span></div>
             <div class="result r-l2" aria-live="polite"><small>ผลการตรวจ</small><b>เกินกำหนด 2 วัน · ปรับ 10 บาท</b><span>5 บาท × 2 วัน นับจาก 6 ธ.ค. 2569</span></div>
@@ -195,7 +199,7 @@ body:has(input[name="loan"]:checked) .fv-none{display:none}
         <button class="btn go" type="submit">ยืนยันการคืน</button>
         <button class="btn ghost" type="reset">ล้างข้อมูล</button>
       </div>
-      <p class="why"><span class="no">เลือกเล่มที่จะคืนในตารางก่อน จึงจะกดยืนยันได้</span></p>
+      <p class="why"><span class="no">เลือกเล่มที่จะคืนในตารางก่อน และเลือกวันที่คืน จึงจะกดยืนยันได้</span></p>
     </form>
 
     <aside class="card" aria-label="กติกาและขั้นตอน">
@@ -209,7 +213,7 @@ body:has(input[name="loan"]:checked) .fv-none{display:none}
       <h2>ขั้นตอน</h2>
       <ol class="steps">
         <li>กด “เลือกคืน” ที่เล่มในตารางด้านบน</li>
-        <li>ตรวจผลค่าปรับที่ระบบคำนวณให้</li>
+        <li>เลือกวันที่คืน (ค่าเริ่มต้นคือวันนี้) แล้วตรวจผลค่าปรับ</li>
         <li>เลือกสภาพหนังสือและกดยืนยัน</li>
       </ol>
       <div class="tips">
@@ -223,4 +227,36 @@ body:has(input[name="loan"]:checked) .fv-none{display:none}
     </aside>
   </div>
 </main>
+
+<script>
+// กำหนดคืนของแต่ละเล่ม
+const loans = {
+  l1: { due: '2026-12-04', label: '4 ธ.ค. 2569' },
+  l2: { due: '2026-12-06', label: '6 ธ.ค. 2569' }
+};
+const ret = document.getElementById('ret');
+
+function calc(id){
+  const box = document.querySelector('.r-' + id);
+  const b = box.querySelector('b'), s = box.querySelector('span');
+  if(!ret.value){
+    b.textContent = 'กรุณาเลือกวันที่คืน';
+    s.textContent = '';
+    return;
+  }
+  const d = Math.round((new Date(ret.value) - new Date(loans[id].due)) / 864e5);
+  if(d > 0){
+    b.textContent = 'เกินกำหนด ' + d + ' วัน · ปรับ ' + (d * 5) + ' บาท';
+    s.textContent = '5 บาท × ' + d + ' วัน นับจาก ' + loans[id].label;
+  }else{
+    b.textContent = 'คืนก่อนกำหนด · ไม่มีค่าปรับ';
+    s.textContent = 'กำหนดคืน ' + loans[id].label;
+  }
+}
+function update(){ calc('l1'); calc('l2'); }
+
+ret.addEventListener('input', update);
+document.getElementById('f').addEventListener('reset', function(){ setTimeout(update); });
+update();
+</script>
 </body></html>
